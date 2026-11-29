@@ -1,14 +1,14 @@
 ---
 # =====================================================================
 # FIO CONDUTOR (Princípio da Pirâmide, de cima para baixo)
-#   Pergunta do relatório: quanto tempo a Alaska Airlines deve esperar para
-#   retomar suas campanhas depois de uma crise que prejudicou sua imagem?
+#   Relatório: Um guia para campanhas publicitárias em meio a crise de imagem.
+#   Pergunta central: quando suspender e retomar as campanhas após uma crise?
 #
 #   1. Resposta primeiro: suspender no alarme, retomar na data prevista, em
 #      1 a 19 dias, por três razões (as três ideias da linha-chave).
 #   2. Contexto (S-C-Q): quinta maior aérea dos EUA + crise do voo 1282 +
 #      pausa sem critério no setor → "suspender e por quanto tempo?".
-#   3. Árvore de hipóteses: a questão central vira quatro perguntas e seis
+#   3. Árvore de hipóteses: a questão central vira três subquestões e seis
 #      hipóteses (H1 a H6), todas testadas nos pilares.
 #   4. Pilar 1, Diagnóstico (H1, H2): o padrão habitual da busca é previsível
 #      e os alarmes detectam as nove crises.
@@ -23,7 +23,7 @@
 # =====================================================================
 title: "Quanto tempo a Alaska Airlines deve esperar para retomar suas campanhas publicitárias após uma crise?"
 subtitle: "Consultoria estratégica"
-author: "Caio Salviano · Pedro Frazão · Richard Melo"
+author: "Caio Salviano · Richard Melo · Pedro Frazão"
 date: 2026-12-04
 date-format: "DD/MM/YYYY"
 lang: pt-BR
@@ -238,7 +238,7 @@ Passa no teste do elevador: suspender quando a busca ultrapassa o limite habitua
 ## O voo 1282 levou a busca ao máximo {data-tracker="SITUAÇÃO · COMPLICAÇÃO · QUESTÃO"}
 
 ::: {.subtitulo}
-A Alaska precisa decidir se suspende as campanhas e por quanto tempo
+A Alaska precisa decidir quando suspender e retomar as campanhas
 :::
 
 :::: {.scq}
@@ -277,7 +277,7 @@ Em 5/01/2024, uma porta soltou-se do voo 1282 e a frota Boeing 737 MAX 9 foi sus
 
 <span class="scq-rot">A pergunta central</span>
 
-A empresa deve suspender suas campanhas diante de uma crise e por quanto tempo?
+Quando suspender e retomar as campanhas após uma crise?
 
 ::: {.scq-dado}
 **9** crises analisadas, de 2018 a 2025
@@ -286,7 +286,7 @@ A empresa deve suspender suas campanhas diante de uma crise e por quanto tempo?
 ::::
 
 ::: notes
-A situação é o que o público já sabe; a complicação cria a tensão; a pergunta é a da área de marketing. Manter anúncios associa a marca às notícias negativas, e suspendê-los em excesso reduz vendas, então a decisão precisa sair nos primeiros dias.
+A situação é o que o público já sabe; a complicação cria a tensão; a pergunta é a da área de marketing. Manter campanhas ativas associa a marca ao incidente, enquanto prolongar a suspensão reduz diretamente as vendas, então a decisão precisa sair nos primeiros dias de crise.
 :::
 
 ## O setor suspende a publicidade sem critério {data-tracker="SITUAÇÃO · PRÁTICA DO SETOR"}
@@ -321,17 +321,17 @@ Retomaram as promoções uma semana após o acidente.
 :::
 
 ::: fonte
-Fonte: relatório (2026), seção 1; Air Transport World; CBS News; Campaign Asia; Korea JoongAng Daily
+Fonte: relatório (2026), seção 2; Air Transport World; CBS News; Campaign Asia; Korea JoongAng Daily
 :::
 
 ::: notes
 Estas são as práticas do setor citadas no relatório. A ausência de critério é o que torna a pergunta central relevante.
 :::
 
-## A questão central se decompõe em quatro perguntas e seis hipóteses testáveis {data-tracker="HIPÓTESES"}
+## A questão central se decompõe em três subquestões e seis hipóteses testáveis {data-tracker="HIPÓTESES"}
 
 ::: {.subtitulo}
-Quatro perguntas: o comportamento habitual, o desvio na crise, a duração do efeito e a decisão inicial
+Três subquestões: detecção do choque, dissipação do efeito e sazonalidade da demanda
 :::
 
 :::: grid3
@@ -360,7 +360,7 @@ Quatro perguntas: o comportamento habitual, o desvio na crise, a duração do ef
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H3</span>
-  <span style="font-weight: bold; line-height: 1.1;">O efeito da crise se dissipa em dias</span>
+  <span style="font-weight: bold; line-height: 1.1;">O efeito de uma crise se dissipa</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Teste: $\hat{\phi}$ abaixo de 1 e dias até a volta</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -371,7 +371,7 @@ Quatro perguntas: o comportamento habitual, o desvio na crise, a duração do ef
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H4</span>
-  <span style="font-weight: bold; line-height: 1.1;">A duração depende do tipo de crise</span>
+  <span style="font-weight: bold; line-height: 1.1;">A duração do efeito depende do tipo de crise</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Teste: $\hat{\phi}$ e dias até a volta por tipo</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -382,7 +382,7 @@ Quatro perguntas: o comportamento habitual, o desvio na crise, a duração do ef
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H5</span>
-  <span style="font-weight: bold; line-height: 1.1;">A volta pode ser prevista no segundo dia</span>
+  <span style="font-weight: bold; line-height: 1.1;">A duração do efeito é previsível em poucos dias</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Teste: erro da data prevista nas crises de teste</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -393,7 +393,7 @@ Quatro perguntas: o comportamento habitual, o desvio na crise, a duração do ef
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H6</span>
-  <span style="font-weight: bold; line-height: 1.1;">Os passageiros seguem um calendário sazonal</span>
+  <span style="font-weight: bold; line-height: 1.1;">A aquisição de passagens é sazonal</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Teste: sazonalidade e R² do modelo Airline</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -600,7 +600,7 @@ O SARIMA(1,0,1)(2,0,0)$_7$ não rejeita ruído branco (p = 0,26) e sustenta H1
 :::
 
 ::: {.diag}
-[KPSS]{.dl} [2,04]{.dv} acima de 0,463: patamar muda devagar
+[KPSS]{.dl} [2,04]{.dv} acima de 0,463: oscilações suaves entre estações
 :::
 
 ::: {.diag}
@@ -618,7 +618,7 @@ Fonte: modelagem do grupo (R); janela de 09/06/2023 a 04/01/2024, os 210 dias an
 :::
 
 ::: notes
-Hipótese H1. A identificação sai da FAC, com picos nos múltiplos de 7, e da FACP, que destaca os lags 1 (0,72) e 2 (−0,21). O ADF rejeita a raiz unitária, e o KPSS acima de 0,463 reflete mudanças lentas de patamar, por isso o modelo é estacionário, sem diferença. No diagnóstico, a média residual é −0,0016 e só o lag 9 (0,145) fica no limite. Em operação, o SARIMA é reajustado a cada 7 dias e o alarme dispara acima do limite de 99%.
+Hipótese H1. A identificação sai da FAC, com picos nos múltiplos de 7, e da FACP, que destaca os lags 1 (0,72) e 2 (−0,21). O ADF rejeita a raiz unitária, e o KPSS acima de 0,463 reflete oscilações suaves entre estações do ano, e a reestimação em janela móvel absorve essas variações lentas e dispensa diferenciações (d = 0 e D = 0). No diagnóstico, a média residual é −0,0016 e só o lag 9 (0,145) fica no limite. Em operação, o SARIMA é reajustado a cada 7 dias e o alarme dispara acima do limite de 99%.
 :::
 
 ## Pilar 1 · Nas nove crises, o alarme disparou {data-tracker="PILAR 1 · DIAGNÓSTICO"}
@@ -642,7 +642,7 @@ No dia da notícia ou no dia seguinte
 | Pane de outubro | 23/10/2025 | 24/10/2025 | No dia seguinte |
 
 ::: {.sowhat-faixa}
-[E DAÍ?]{.rot} A Alaska sabe da crise no mesmo dia: o relógio da pausa começa no dia 0.
+[E DAÍ?]{.rot} A Alaska sabe da crise no dia da notícia ou no seguinte: o relógio da pausa começa no dia 0.
 :::
 :::
 
@@ -846,10 +846,10 @@ Panes voltam em 1 a 6 dias, e operação e segurança, em até 19
 
 ::: {.ex .col .poucas}
 
-| Tipo de crise | $\hat{\phi}$ | Dias até a volta | Pausa sugerida |
+| Tipo de crise | $\hat{\phi}$ | Dias até a volta | Pausa referencial |
 |:------------------|:------------:|:------------:|:------------------|
 | Pane de sistema | 0,29 a 0,34 | 1 a 6 | **até uma semana** |
-| Operação | 0,55 a 0,78 | 6 a 19 | **uma a três semanas** |
+| Operação | 0,55 a 0,78 | 6 a 19 | **até três semanas** |
 | Segurança | 0,42 a 0,84 | 3 a 17 | **até três semanas** |
 
 ::: {.sowhat-faixa}
@@ -1004,7 +1004,7 @@ Na validação, 5,6
 | Teste | 3 | 9 | 1,56 | 1,05 | **1,4** |
 
 ::: {.sowhat-faixa}
-[E DAÍ?]{.rot} Nas crises de teste, que são curtas, o erro é de 1,4 dia; na validação, que inclui as mais longas, é de 5,6.
+[E DAÍ?]{.rot} Nas crises de teste o erro é de 1,4 dia; na validação, de 5,6, por eventos climáticos e operacionais mais longos.
 :::
 :::
 
@@ -1013,7 +1013,7 @@ Fonte: modelagem do grupo (R); decisões dos dias 0 a 6 feitas antes da volta ob
 :::
 
 ::: notes
-Hipótese H5 confirmada: erro de 1 dia no voo 1282 e de 1,4 dia no teste. A validação reúne as seis crises mais antigas, incluindo a neve em Seattle (19 dias) e o voo 1282 (17), as mais longas.
+Hipótese H5 confirmada: erro de 1 dia no voo 1282 e de 1,4 dia no teste. A validação reúne as seis crises mais antigas e tem erro médio de 5,6 dias por eventos climáticos e operacionais mais longos; no teste, o MAE é de 1,05 ponto, além de 1 dia de diferença no segundo dia do voo 1282.
 :::
 
 ## Pilar 3 · Suporte técnico {data-tracker="PILAR 3 · SUPORTE TÉCNICO · H5"}
@@ -1067,7 +1067,7 @@ Fonte: modelagem do grupo (R); previsão refeita diariamente do dia 0 ao dia 6 d
 :::
 
 ::: notes
-Hipótese H5. A previsão combinada soma o comportamento habitual na escala logarítmica, a previsão do excesso e metade da variância, e volta à escala original pela exponencial. No voo 1282 ela parte de cerca de 37 pontos em 09/01 e cruza o limite superior, próximo de 15 pontos, em 22/01. A validação (6 crises, 33 decisões) inclui as crises mais longas; o teste (3 crises, 9 decisões) reúne as curtas.
+Hipótese H5. A previsão combinada soma o comportamento habitual na escala logarítmica, a previsão do excesso e metade da variância, e volta à escala original pela exponencial. No voo 1282 ela parte de cerca de 37 pontos em 09/01 e cruza o limite superior, próximo de 15 pontos, em 22/01. A validação (6 crises, 33 decisões) tem erro médio de 5,6 dias por eventos climáticos e operacionais mais longos; o teste (3 crises, 9 decisões) tem 1,4 dia.
 :::
 
 
@@ -1100,7 +1100,7 @@ Fonte: BTS T100, códigos AS (Alaska) e VX (Virgin America); 288 meses, de jan/2
 :::
 
 ::: notes
-Hipótese H6. Os passageiros, modelados pelo Airline que Box e Jenkins propuseram para uma série de passageiros de companhia aérea, fornecem o calendário do negócio: os meses de maior procura para retomar as campanhas. Os próximos slides mostram a ligação com a busca, a equação, a sazonalidade e o desempenho do modelo.
+Hipótese H6. Os passageiros, modelados pelo Airline de Box e Jenkins, SARIMA(0,1,1)(0,1,1)s sem constante para séries com tendência estocástica e sazonalidade evolutiva, fornecem o calendário do negócio: os meses de maior procura para retomar as campanhas. Os próximos slides mostram a ligação com a busca, a equação, a sazonalidade e o desempenho do modelo.
 :::
 
 ## Pilar 3 · Em jan/2024, a busca chega ao máximo {data-tracker="PILAR 3 · DECISÃO"}
@@ -1122,7 +1122,7 @@ Os passageiros ficam 13,3% abaixo de jan/2023
 [3,63 mi]{.n} passageiros em 2024, o maior valor mensal
 
 ::: {.sowhat}
-A busca diz quanto dura a crise; os passageiros dizem quando vender.
+A busca diz quanto dura a crise; os passageiros dizem quando retomar.
 :::
 :::
 ::::
@@ -1204,7 +1204,7 @@ A sazonalidade é máxima em julho e agosto e mínima em janeiro e fevereiro
 
 [−0,120 e −0,160]{.n style="white-space: nowrap; font-size: 1.6em"} em janeiro e fevereiro
 
-[janeiro]{.n style="font-size: 1.7em"} mês em que a busca sobe, sugerindo planejamento antes do voo
+[janeiro]{.n style="font-size: 1.7em"} mês em que a busca sobe, pelo planejamento antecipado de viagens
 
 ::: {.sowhat}
 A data prevista diz quando retomar; o calendário diz em que mês concentrar.
@@ -1283,7 +1283,7 @@ Hipótese H6 confirmada. Desempenho nos três conjuntos: treino com R² de 0,979
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H3</span>
-  <span style="font-weight: bold; line-height: 1.1;">O efeito da crise se dissipa em dias</span>
+  <span style="font-weight: bold; line-height: 1.1;">O efeito de uma crise se dissipa</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">$\hat{\phi}$ abaixo de 1 e volta em 7,1 dias, em média</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -1294,7 +1294,7 @@ Hipótese H6 confirmada. Desempenho nos três conjuntos: treino com R² de 0,979
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H4</span>
-  <span style="font-weight: bold; line-height: 1.1;">A duração depende do tipo de crise</span>
+  <span style="font-weight: bold; line-height: 1.1;">A duração do efeito depende do tipo de crise</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">$\hat{\phi}$ em torno de 0,3 nas panes e acima de 0,5 na operação</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -1305,7 +1305,7 @@ Hipótese H6 confirmada. Desempenho nos três conjuntos: treino com R² de 0,979
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H5</span>
-  <span style="font-weight: bold; line-height: 1.1;">A volta pode ser prevista no segundo dia</span>
+  <span style="font-weight: bold; line-height: 1.1;">A duração do efeito é previsível em poucos dias</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Erro de 1 dia no voo 1282 e de 1,4 dia no teste</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -1316,7 +1316,7 @@ Hipótese H6 confirmada. Desempenho nos três conjuntos: treino com R² de 0,979
 ::: {.hyp .fragment}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H6</span>
-  <span style="font-weight: bold; line-height: 1.1;">Os passageiros seguem um calendário sazonal</span>
+  <span style="font-weight: bold; line-height: 1.1;">A aquisição de passagens é sazonal</span>
 </div>
 <span class="teste" style="margin: 0; line-height: 1.1;">Pico em julho e agosto e R² de 0,936 no teste</span>
 <div style="text-align: center; margin-top: 4px;">
@@ -1326,11 +1326,11 @@ Hipótese H6 confirmada. Desempenho nos três conjuntos: treino com R² de 0,979
 ::::
 
 ::: fonte
-Fonte: relatório (2026), Tabela 5.2
+Fonte: relatório (2026), Tabela 6.1
 :::
 
 ::: notes
-Fechamento da linha-chave: as três razões se apoiam em seis hipóteses, todas confirmadas. Trabalhos futuros: análise de intervenção sobre os passageiros e um modelo que use a busca como variável explicativa.
+Fechamento da linha-chave: as três razões se apoiam em seis hipóteses, todas confirmadas. Limitação: buscas e embarques são tratados separadamente, sem medir a queda direta de passagens causada por cada incidente. Estudos futuros: análise de intervenção para estimar esse efeito causal e o interesse de busca como variável antecedente da demanda aérea.
 :::
 
 
@@ -1389,7 +1389,7 @@ Da atualização da busca à retomada nos meses de maior procura
 
 ::: {.np-row .fragment}
 [Separar]{.frente}
-[Tratar a Cyber Monday à parte: a busca sobe pelas promoções de passagens]{.acao}
+[Filtrar previamente datas promocionais, como a Cyber Monday, para evitar pausas indevidas]{.acao}
 [Todo ano]{.resp}
 [Alarme em oito anos]{.rec}
 :::
@@ -1402,12 +1402,12 @@ Da atualização da busca à retomada nos meses de maior procura
 :::
 
 ::: {.np-rodape .fragment}
-[PRAZOS]{.rot} [Panes: até 1 semana]{.fase .f1} [Operação: 1 a 3 semanas]{.fase .f2} [Segurança: até 3 semanas]{.fase .f3} [A data exata vem da previsão diária]{.kpis}
+[PRAZOS]{.rot} [Panes: até 1 semana]{.fase .f1} [Operação: até 3 semanas]{.fase .f2} [Segurança: até 3 semanas]{.fase .f3} [A data exata vem da previsão diária]{.kpis}
 :::
 ::::
 
 ::: fonte
-Fonte: relatório (2026), seções 5.1 e 5.2
+Fonte: relatório (2026), seções 6.1 e 6.2
 :::
 
 ::: notes
@@ -1426,14 +1426,14 @@ A busca vem do Google Trends e os passageiros, do BTS T100
 ::: panel-tabset
 ### Medidas descritivas
 
-| Série | Início | Fim | n | Média | Desvio | Mínimo | Máximo |
+| Série | Início | Fim | n | Média | Desvio-padrão | Mínimo | Máximo |
 |:----------------------------|:------:|:------:|-----:|-----:|-----:|-----:|-----:|
 | Busca diária | 01/2012 | 10/2026 | 5.412 | 11,72 | 3,04 | 2,886 | 100 |
 | Busca semanal | 01/2012 | 10/2026 | 773 | 40,70 | 8,89 | 13,000 | 100 |
 | Busca mensal | 01/2012 | 09/2026 | 177 | 63,48 | 12,44 | 23,000 | 100 |
 | Passageiros (milhões) | 01/2002 | 12/2025 | 288 | 2,125 | 0,717 | 0,109 | 3,632 |
 
-Como cada consulta do Google Trends tem normalização própria, as médias das séries de busca não se comparam entre si. A série diária é construída encadeando consultas de 260 dias por uma janela comum. Passageiros: base T-100 Segment do BTS, códigos AS (Alaska) e VX (Virgin America).
+O Google Trends reescala cada consulta pelo seu pico máximo e a agregação suaviza choques pontuais, por isso a média relativa sobe de 11,72 (diária) para 40,70 (semanal) e 63,48 (mensal), e o máximo de 100 pontos passa de meados de 2026 para janeiro de 2024 (efeito mais persistente do voo 1282). A série diária é construída juntando consultas de 260 dias por meio de dias em comum. Passageiros: base T-100 Segment do BTS, códigos AS (Alaska) e VX (Virgin America).
 
 ### Busca diária
 
@@ -1562,7 +1562,7 @@ Prevê passageiros um mês à frente com R² de 0,936 no teste
 :::
 
 ::: panel-tabset
-### Desempenho (Tabela 4.7)
+### Desempenho (Tabela 5.7)
 
 | Conjunto | Previsão | Meses | RMSE | MAE | R² | Cobertura de 95% |
 |:----------|:-------------------|-----:|-----:|-----:|-----:|-----:|
@@ -1657,13 +1657,13 @@ volta_prevista <- dia_da_volta(previsao$Data, previsao$Previsto, futuro$Superior
 :::
 
 ::: {.autor}
-[Pedro Frazão]{.nome}
-[pefrazao@id.uff.br]{.email}
+[Richard Melo]{.nome}
+[richardmelo@id.uff.br]{.email}
 :::
 
 ::: {.autor}
-[Richard Melo]{.nome}
-[richardmelo@id.uff.br]{.email}
+[Pedro Frazão]{.nome}
+[pefrazao@id.uff.br]{.email}
 :::
 :::
 
