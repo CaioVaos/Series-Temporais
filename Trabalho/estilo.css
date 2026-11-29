@@ -66,11 +66,12 @@
 
 /* subtítulo logo abaixo do ## */
 .reveal .subtitulo{
-  margin:-.35em 0 .9em;    /* margem negativa cola o subtítulo no título */
+  margin:-.3em 0 .9em;     /* margem negativa cola o subtítulo no título */
   width:90%;
-  font:400 .62em var(--sans);
-  color:var(--cinza);
-  line-height:1.35;
+  font:400 1em var(--serif);   /* mesma família do título, em corpo menor */
+  color:var(--petroleo);       /* azul mais vivo que o cinza anterior */
+  line-height:1.25;
+  letter-spacing:-.005em;
 }
 .reveal .slides section.dark .subtitulo{color:var(--azul-claro)}
 
@@ -641,3 +642,66 @@
 }
 .reveal .sowhat-faixa p{display:flex; align-items:center; gap:26px; margin:0; font-size:.8em; line-height:1.35}
 .reveal .sowhat-faixa .rot{font:700 .68em var(--sans); letter-spacing:.16em; color:var(--tan); white-space:nowrap}
+
+
+/* =====================================================================
+   18. AJUSTES DA VERSÃO BASEADA NO RELATÓRIO
+   Rotina de seis passos (4 colunas) e cartões dentro de exhibit em coluna
+   ===================================================================== */
+
+/* slide de rotina: tabela de governança com 4 colunas e 6 linhas */
+.reveal .np.seis{font-size:.7em; margin-top:14px}
+.reveal .np.seis .np-head,
+.reveal .np.seis .np-row{grid-template-columns:1.6fr 4.4fr 1.8fr 2.6fr}
+.reveal .np.seis .np-row{min-height:68px}
+.reveal .np.seis .np-rodape{margin-top:16px; padding:12px 26px}
+
+/* cartões (grid3) dentro de um exhibit em coluna */
+.reveal .ex.col .grid3{flex:1; margin-top:0}
+.reveal .ex.col .grid3 .card{display:flex; flex-direction:column; justify-content:center; font-size:.85em}
+.reveal .ex.col .grid3 .card .kpi{margin:.3em 0 .4em; font-size:1.7em}
+
+/* ===== Blocos de abertura do pilar: números sem quebra, em pares ou trios ===== */
+.reveal .bloco-dado{gap:20px}
+.reveal .bloco-dado .num-g{white-space:nowrap}
+.reveal .bloco-dado .par{display:flex; align-items:flex-start; justify-content:center; width:100%}
+.reveal .bloco-dado .item{flex:1; padding:0 8px; text-align:center}
+.reveal .bloco-dado .item + .item{border-left:2px solid var(--azul-claro)}
+.reveal .bloco-dado .par .num-g{font-size:2.1em}
+.reveal .bloco-dado .par.tres .num-g{font-size:1.7em}
+.reveal .bloco-dado .nota{font-size:.82em; line-height:1.3; color:var(--cinza)}
+
+
+/* =====================================================================
+   19. SUPORTE TÉCNICO: equação-chave, parâmetros, figura e diagnóstico
+   Usado nos slides "Suporte técnico" de cada pilar (classe .ex.tec)
+   Orçamento de altura (610px): equação ~95 + parâmetros/figura (resto)
+   + testes ~90 + "E DAÍ?" ~60 + 3 espaços de 16
+   ===================================================================== */
+.reveal .ex.tec{flex-direction:column; gap:16px; height:610px}
+
+/* faixa da equação */
+.reveal .tec-eq{flex:0 0 auto; padding:10px 30px; border-radius:12px; background:var(--tint); border-left:7px solid var(--azul); font-size:.8em}
+.reveal .tec-eq p{display:flex; align-items:center; flex-wrap:wrap; column-gap:26px; row-gap:4px; margin:0}
+.reveal .tec-eq .rot{font:700 .62em var(--sans); letter-spacing:.14em; color:var(--cinza); white-space:nowrap}
+.reveal .tec-eq .leg{font-size:.72em; line-height:1.3; color:var(--cinza)}
+
+/* parâmetros (tabela) e figura: a linha ocupa só o espaço que sobra */
+.reveal .tec-meio{display:grid; grid-template-columns:1fr 1.15fr; grid-template-rows:minmax(0,1fr); gap:22px; flex:1 1 0; min-height:0}
+.reveal .tec-meio > *{min-height:0}
+.reveal .tec-meio .card{display:flex; flex-direction:column; justify-content:center; padding:12px 22px; font-size:.74em; margin:0; overflow:hidden}
+.reveal .tec-meio .card table{font-size:.9em; margin:0}
+.reveal .tec-meio .card table th,
+.reveal .tec-meio .card table td{padding:5px 12px; line-height:1.25; white-space:nowrap}
+.reveal .tec-meio .card p{margin:.4em 0 0; color:var(--cinza); font-size:.85em; line-height:1.3}
+.reveal .tec-meio .bloco-visual{margin:0}
+
+/* três testes de diagnóstico: rótulo em cima, valor e texto embaixo */
+.reveal .tec-diag{flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.reveal .tec-diag .diag{padding:8px 16px; border-radius:10px; background:#fff; border:1px solid var(--azul-claro); font-size:.66em; line-height:1.25; color:var(--cinza)}
+.reveal .tec-diag .diag p{display:flex; align-items:center; flex-wrap:wrap; column-gap:12px; row-gap:2px; margin:0}
+.reveal .tec-diag .dl{flex:0 0 100%; font:700 .74em var(--sans); letter-spacing:.12em; color:var(--cinza)}
+.reveal .tec-diag .dv{font:700 1.7em var(--serif); line-height:1; color:var(--navy); white-space:nowrap}
+
+/* "E DAÍ?" do slide técnico */
+.reveal .ex.tec .sowhat-faixa{flex:0 0 auto; margin-top:0; padding:12px 28px}
