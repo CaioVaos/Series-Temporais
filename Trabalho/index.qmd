@@ -9,13 +9,16 @@
 #   2. Contexto (S-C-Q): quinta maior aérea dos EUA + crise do voo 1282 +
 #      pausa sem critério no setor → "suspender e por quanto tempo?".
 #   3. Árvore de hipóteses: a questão central vira três subquestões e seis
-#      hipóteses (H1 a H6), todas testadas nos pilares.
-#   4. Pilar 1, Diagnóstico (H1, H2): o padrão habitual da busca é previsível
-#      e os alarmes detectam as nove crises.
-#   5. Pilar 2, Duração (H3, H4): o efeito dura dias e depende do tipo de crise.
+#      hipóteses (H1 a H6), todas testadas nos pilares. No mesmo slide, em
+#      etapas, as hipóteses se agrupam nos três modelos (SARIMA, AR(1) e Airline).
+#   4. Pilar 1, Diagnóstico (H1, H2): a série e o patamar estável, o ciclo
+#      semanal e mensal, a cobertura e o erro do modelo, a identificação
+#      (FAC e FACP), os alarmes nas nove crises e o filtro das promoções.
+#   5. Pilar 2, Duração (H3, H4): o SARIMA sozinho não vê a crise, o método
+#      isola o excesso, e o efeito dura dias e depende do tipo de crise.
 #   6. Pilar 3, Decisão (H5, H6): a volta é prevista no 2º dia e os
 #      passageiros indicam o mês de retomar.
-#   7. Síntese: as seis hipóteses confirmadas.
+#   7. Síntese: as seis hipóteses confirmadas, e as limitações do estudo.
 #   8. Próximos passos: a rotina de seis passos e os prazos por tipo de crise.
 #   Regras: título de ação; uma ideia por slide; "E DAÍ?" em cada exhibit;
 #   números só do relatório e das planilhas; figuras em
@@ -77,6 +80,38 @@ format:
           .reveal.plot-open .slide-number,
           .reveal.plot-open .controls{visibility:hidden}
           @media print{.reveal .plot-expand, .reveal .plot-overlay{display:none !important}}
+
+          /* ===== Hipóteses → blocos de modelo (slide com animação em etapas) ===== */
+          .reveal .grid3.agrupa{align-items:stretch; gap:20px}
+          .reveal .bgrp{
+            display:flex; flex-direction:column; gap:0; padding:8px 14px 10px; border-radius:14px;
+            border:2px solid transparent; background:transparent;
+            transition:background .6s, border-color .6s, box-shadow .6s;
+          }
+          /* etapa 2: a moldura do bloco aparece quando o título do modelo entra */
+          .reveal .bgrp:has(.bgrp-cab.visible){background:#fff; border-color:var(--azul); box-shadow:var(--sombra-card)}
+          .reveal .bgrp .hyp{padding:11px 18px 12px; gap:4px; font-size:.64em; transition:padding .6s ease, gap .6s ease}
+          .reveal .bgrp .hyp + .hyp{margin-top:10px}
+          .reveal .bgrp .hyp .h{font-size:1.75em}
+          .reveal .bgrp .hyp .teste{display:block; max-height:60px; overflow:hidden; transition:max-height .6s ease, opacity .4s ease}
+          .reveal .bgrp .hyp > div:last-of-type{display:flex; justify-content:center; max-height:40px; overflow:hidden; margin-top:3px !important; transition:max-height .6s ease, opacity .4s ease, margin .6s ease}
+          .reveal .bgrp .hyp .pill{display:block; padding:3px 18px; line-height:1.3; font-size:.78em; margin-top:0; align-self:center}
+          /* etapa 2: os cards se compactam para abrir espaço ao título e ao texto do bloco */
+          .reveal .bgrp:has(.bgrp-cab.visible) .hyp .teste,
+          .reveal .bgrp:has(.bgrp-cab.visible) .hyp > div:last-of-type{max-height:0; opacity:0}
+          .reveal .bgrp:has(.bgrp-cab.visible) .hyp > div:last-of-type{margin-top:0 !important}
+          .reveal .bgrp:has(.bgrp-cab.visible) .hyp{padding-top:9px; padding-bottom:9px; gap:0}
+          .reveal .bgrp-cab, .reveal .bgrp-txt{overflow:hidden; max-height:0; margin:0; padding:0}
+          .reveal .bgrp-cab.visible{max-height:80px; margin-bottom:8px}
+          .reveal .bgrp-txt{margin-top:auto}
+          .reveal .bgrp-txt{box-sizing:border-box; height:0; max-height:none}
+          .reveal .bgrp-txt.visible{height:100px; margin-top:auto; padding-top:8px}
+          .reveal .bgrp-cab.fragment, .reveal .bgrp-txt.fragment{transition:opacity .6s ease, transform .6s ease, max-height .6s ease, height .6s ease, margin .6s ease, visibility 0s}
+          .reveal .bgrp-cab p{display:flex; flex-direction:column; gap:2px; margin:0}
+          .reveal .bgrp-n{font:700 1.4em var(--serif); line-height:1.1; color:var(--navy)}
+          .reveal .bgrp-s{font:700 .58em var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--petroleo)}
+          .reveal .bgrp-txt{font-size:.62em; line-height:1.35; color:var(--cinza)}
+          .reveal .bgrp-txt p{margin:0; padding-top:8px; border-top:2px solid var(--azul-claro)}
           </style>
           <script>
           (function () {
@@ -334,8 +369,15 @@ Estas são as práticas do setor citadas no relatório. A ausência de critério
 Três subquestões: detecção do choque, dissipação do efeito e sazonalidade da demanda
 :::
 
-:::: grid3
-::: {.hyp .fragment}
+::: {.ex .col}
+
+:::: {.grid3 .agrupa}
+::: {.bgrp}
+::: {.bgrp-cab .fragment .fade-down data-fragment-index="7"}
+[SARIMA]{.bgrp-n} [Detectar o choque · H1 e H2]{.bgrp-s}
+:::
+
+::: {.hyp .fragment data-fragment-index="1"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H1</span>
   <span style="font-weight: bold; line-height: 1.1;">A busca tem um comportamento habitual previsível</span>
@@ -346,7 +388,7 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
 </div>
 :::
 
-::: {.hyp .fragment}
+::: {.hyp .fragment data-fragment-index="2"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H2</span>
   <span style="font-weight: bold; line-height: 1.1;">A crise tira a busca desse comportamento</span>
@@ -357,7 +399,17 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
 </div>
 :::
 
-::: {.hyp .fragment}
+::: {.bgrp-txt .fragment .fade-up data-fragment-index="7"}
+Google Trends, 5.412 dias: padrão habitual em janela móvel de 210 dias e alarme acima do limite.
+:::
+:::
+
+::: {.bgrp}
+::: {.bgrp-cab .fragment .fade-down data-fragment-index="7"}
+[AR(1)]{.bgrp-n} [Dissipar o efeito · H3 a H5]{.bgrp-s}
+:::
+
+::: {.hyp .fragment data-fragment-index="3"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H3</span>
   <span style="font-weight: bold; line-height: 1.1;">O efeito de uma crise se dissipa</span>
@@ -368,7 +420,7 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
 </div>
 :::
 
-::: {.hyp .fragment}
+::: {.hyp .fragment data-fragment-index="4"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H4</span>
   <span style="font-weight: bold; line-height: 1.1;">A duração do efeito depende do tipo de crise</span>
@@ -379,7 +431,7 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
 </div>
 :::
 
-::: {.hyp .fragment}
+::: {.hyp .fragment data-fragment-index="5"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H5</span>
   <span style="font-weight: bold; line-height: 1.1;">A duração do efeito é previsível em poucos dias</span>
@@ -390,7 +442,17 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
 </div>
 :::
 
-::: {.hyp .fragment}
+::: {.bgrp-txt .fragment .fade-up data-fragment-index="7"}
+Excesso de busca sobre o habitual: persistência $\hat{\phi}$, meia-vida e data de normalização da crise.
+:::
+:::
+
+::: {.bgrp}
+::: {.bgrp-cab .fragment .fade-down data-fragment-index="7"}
+[Airline]{.bgrp-n} [Sazonalidade · H6]{.bgrp-s}
+:::
+
+::: {.hyp .fragment data-fragment-index="6"}
 <div style="display: flex; align-items: baseline; gap: 5px; margin-bottom: 2px;">
   <span class="h">H6</span>
   <span style="font-weight: bold; line-height: 1.1;">A aquisição de passagens é sazonal</span>
@@ -400,12 +462,27 @@ Três subquestões: detecção do choque, dissipação do efeito e sazonalidade 
   <span class="pill">A testar</span>
 </div>
 :::
+
+::: {.bgrp-txt .fragment .fade-up data-fragment-index="7"}
+BTS, 288 meses de passageiros: o calendário sazonal da demanda ao longo do ano.
+:::
+:::
 ::::
 
-::: notes
-A árvore de hipóteses segue a abordagem orientada por fatos e hipóteses. Cada hipótese tem um teste e será confirmada ou refutada nos pilares; o resultado das seis aparece no slide de síntese.
+::: {.sowhat-faixa .fragment .fade-up data-fragment-index="8"}
+[E DAÍ?]{.rot} Cada subquestão tem um modelo e um dado, e a decisão combina os três.
+:::
 :::
 
+::: fonte
+Fonte: relatório (2026), capítulos 3 a 5
+:::
+
+::: notes
+Animação em três etapas. Etapa 1: as seis hipóteses entram uma a uma, já posicionadas por bloco. Etapa 2: cada bloco ganha moldura, o nome do modelo e o texto explicativo, e os cards se compactam. Etapa 3: aparece a conclusão.
+
+A árvore de hipóteses segue a abordagem orientada por fatos e hipóteses; cada hipótese tem um teste e será confirmada ou refutada nos pilares (o resultado das seis está no slide de síntese). O SARIMA descreve o regime habitual da busca e dispara o alarme (H1 e H2); o AR(1) mede a dissipação do excesso e prevê a data de normalização (H3 a H5); o Airline captura a sazonalidade mensal dos passageiros (H6). A busca diária vai de 01/01/2012 a 25/10/2026 (5.412 dias) e os passageiros, de jan/2002 a dez/2025 (288 meses).
+:::
 
 <!-- ================= 4 · PILAR 1 · DIAGNÓSTICO ================= -->
 
@@ -503,6 +580,71 @@ Os alarmes detectaram as nove crises
 Ideia do pilar 1 = título do slide. Os apoios seguem a ordem lógica: o padrão tem uma regra (ciclo semanal), o modelo o reproduz com cobertura próxima de 95% (H1) e o alarme detecta o desvio nas nove crises (H2).
 :::
 
+## Pilar 1 · A busca fica em torno de 12 pontos, e as crises aparecem como picos {data-tracker="PILAR 1 · DIAGNÓSTICO"}
+
+::: {.subtitulo}
+De 2012 a 2026, o índice chega a 100 pontos em um único dia
+:::
+
+:::: {.ex .com-lado}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[01] Interesse de busca diário.png>){fig-alt="Interesse de busca diário por Alaska Airlines de janeiro de 2012 a outubro de 2026, com a média móvel de 7 dias e o voo 1282 marcado"}
+:::
+
+::: {.ex-lado}
+[≈55]{.n} pontos no voo 1282, média semanal de 33
+
+[51]{.n} pontos em meados de 2025
+
+[100]{.n} pontos num dia de 2026, média semanal de 28
+
+::: {.sowhat}
+Crises são picos sobre um patamar estável: um limite objetivo os separa.
+:::
+:::
+::::
+
+::: fonte
+Fonte: Google Trends; elaboração própria (2026), de 01/01/2012 a 25/10/2026 (5.412 dias); média móvel de 7 dias no gráfico
+:::
+
+::: notes
+Figura 5.1 do relatório. A busca diária permanece próxima de 12 pontos até o fim de 2019, com um salto isolado de 29 pontos em 2018, e recua para 4 a 5 pontos na paralisação aérea de 2020. Depois da pandemia, destacam-se os choques agudos: cerca de 55 pontos no voo 1282, 51 em meados de 2025, 31 no fim de 2025 e 100 em meados de 2026, que tem média semanal de apenas 28 pontos pela rápida dissipação. Como o Google Trends reescala a série pelo pico, o máximo diário é 100.
+:::
+
+
+## Pilar 1 · Sem os picos, a linha de base é estável e não tem tendência {data-tracker="PILAR 1 · DIAGNÓSTICO"}
+
+::: {.subtitulo}
+Com o eixo em 30 pontos, aparece o patamar contra o qual o choque é medido
+:::
+
+:::: {.ex .com-lado}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[01] Interesse de busca diário (eixo até 30) (1).png>){fig-alt="Interesse de busca diário de 2012 a 2026 com o eixo vertical limitado a 30 pontos, mostrando a linha de base e a média móvel de 7 dias"}
+:::
+
+::: {.ex-lado}
+[≈12]{.n} pontos: a linha de base, sem tendência
+
+[29]{.n} pontos: o salto isolado de 2018
+
+[4 a 5]{.n} pontos na paralisação aérea de 2020
+
+::: {.sowhat}
+Fora dos picos, o normal é estável: é contra ele que se mede o choque.
+:::
+:::
+::::
+
+::: fonte
+Fonte: Google Trends; elaboração própria (2026). Eixo vertical limitado a 30 pontos; média móvel de 7 dias no gráfico
+:::
+
+::: notes
+Figura 5.2 do relatório: o recorte de 30 pontos elimina a distorção dos eventos atípicos e evidencia a ausência de tendência de longo prazo, ou seja, uma linha de base estacionária com oscilações sazonais recorrentes fora das crises. A queda de 2020 é a pandemia, que fica fora da calibragem do modelo.
+:::
+
 ## Pilar 1 · A busca tem ciclo semanal {data-tracker="PILAR 1 · DIAGNÓSTICO"}
 
 ::: {.subtitulo}
@@ -535,6 +677,38 @@ Fonte: Google Trends; elaboração própria (2026), de 2012 a 2025
 Cada ponto do gráfico é um ano; a barra vermelha é a média dos anos. Esse ciclo semanal é o motivo de o SARIMA do comportamento habitual ter período 7.
 :::
 
+## Pilar 1 · A busca mensal sobe em jan, jul e ago e tem a mínima em novembro {data-tracker="PILAR 1 · DIAGNÓSTICO"}
+
+::: {.subtitulo}
+As estações deslocam o patamar, e o modelo é reajustado em janela móvel
+:::
+
+:::: {.ex .com-lado}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[07] Decomposição de ln(Interesse de busca mensal).png>){fig-alt="Decomposição clássica aditiva do logaritmo da busca mensal em tendência, sazonalidade e ruído, de 2012 a 2019"}
+:::
+
+::: {.ex-lado}
+[jan, jul e ago]{.n style="white-space: nowrap; font-size: 1.6em"} altas sazonais da busca mensal
+
+[nov]{.n} a mínima do ano
+
+[7 dias]{.n} entre os reajustes do modelo
+
+::: {.sowhat}
+O normal muda com as estações: um modelo fixo perderia precisão.
+:::
+:::
+::::
+
+::: fonte
+Fonte: Google Trends; elaboração própria (2026). Decomposição clássica aditiva do logaritmo da busca mensal, de 2012 a 2019
+:::
+
+::: notes
+Figura 5.4 do relatório. A sazonalidade mensal acompanha o calendário turístico. Esses deslocamentos suaves ao longo das estações, somados ao efeito de eventos extremos como a pandemia, justificam a reestimação periódica do modelo em janela móvel de 210 dias, a cada sete dias.
+:::
+
 ## Pilar 1 · O modelo do padrão habitual cobre de 90,6% a 94,8% dos dias {data-tracker="PILAR 1 · DIAGNÓSTICO"}
 
 ::: {.subtitulo}
@@ -565,6 +739,82 @@ Fonte: Google Trends; modelagem do grupo (R). SARIMA reajustado a cada 7 dias no
 
 ::: notes
 Hipótese H1 confirmada: a cobertura fica próxima de 95% nos três conjuntos. Entre os 80 dias de alarme fora da pandemia, a Cyber Monday aparece em oito anos (2013 a 2015, 2017 a 2019, 2022 e 2024); é um dia de promoções que pode ser tratado à parte.
+:::
+
+## Pilar 1 · Fora da amostra, o MAE fica estável, entre 0,84 e 1,27 ponto {data-tracker="PILAR 1 · DIAGNÓSTICO"}
+
+::: {.subtitulo}
+O RMSE sobe pelos picos pós-pandemia, e a cobertura segue perto de 95%
+:::
+
+::: {.ex .col .poucas}
+
+| Conjunto | Início | Fim | Dias | RMSE | MAE | Cobertura |
+|:----------|:------:|:------:|-----:|-----:|-----:|-----:|
+| Treino | 01/01/2013 | 27/10/2021 | 2.735 | 1,19 | **0,84** | 93,4% |
+| Validação | 28/10/2021 | 26/04/2024 | 912 | 2,80 | **1,27** | 90,6% |
+| Teste | 27/04/2024 | 25/10/2026 | 912 | 3,62 | **1,21** | 94,8% |
+
+::: {.sowhat-faixa}
+[E DAÍ?]{.rot} O erro típico varia pouco fora da amostra: o RMSE sobe por causa dos picos pós-pandemia.
+:::
+:::
+
+::: fonte
+Fonte: relatório (2026), Tabela 5.4; modelagem do grupo (R)
+:::
+
+::: notes
+Hipótese H1. Na avaliação fora da amostra, o RMSE sobe nos períodos recentes (de 1,19 para 2,80 e 3,62) por conta dos picos pós-pandemia, o MAE permanece estável (0,84 a 1,27 ponto) e a cobertura empírica (90,6% a 94,8%) mantém-se próxima do nível nominal de 95%.
+:::
+
+
+## Pilar 1 · Suporte técnico · Identificação {data-tracker="PILAR 1 · SUPORTE TÉCNICO · H1"}
+
+::: {.subtitulo}
+FAC e FACP mostram memória diária e ciclo de 7 dias antes do voo 1282
+:::
+
+::::: {.ex .tec}
+::: {.tec-eq}
+<span class="rot">AUTOCORRELAÇÃO</span> $\displaystyle \rho_k=\mathrm{Corr}(X_t,X_{t-k})$ [Bandas de significância de ±1,96/$\sqrt{n}$; $X_t$ é o logaritmo da busca diária]{.leg}
+:::
+
+:::: {.tec-meio}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[13] FAC de ln(Interesse de busca diário).png>){fig-alt="FAC do logaritmo do interesse de busca diário nos 210 dias anteriores ao voo 1282, com picos nos múltiplos de 7"}
+:::
+
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[14] FACP de ln(Interesse de busca diário).png>){fig-alt="FACP do logaritmo do interesse de busca diário nos 210 dias anteriores ao voo 1282, com picos nas defasagens 1 e 2"}
+:::
+::::
+
+:::: {.tec-diag}
+::: {.diag}
+[FAC]{.dl} [7, 14, 21, 28]{.dv} acima das bandas: ciclo semanal
+:::
+
+::: {.diag}
+[FACP]{.dl} [0,72 e −0,21]{.dv} nas defasagens 1 e 2
+:::
+
+::: {.diag}
+[DIFERENÇAS]{.dl} [d = 0, D = 0]{.dv} AICc escolhe (1,0,1)(2,0,0)$_7$
+:::
+::::
+
+::: {.sowhat-faixa}
+[E DAÍ?]{.rot} A memória diária e o ciclo de 7 dias vêm dos dados: por isso o SARIMA tem termos sazonais de período 7 (H1).
+:::
+:::::
+
+::: fonte
+Fonte: modelagem do grupo (R); janela de 09/06/2023 a 04/01/2024, os 210 dias anteriores ao voo 1282; FAC à esquerda e FACP à direita
+:::
+
+::: notes
+Hipótese H1. Na FAC (Figura 5.7), o decaimento é lento e há picos significativos nos múltiplos de 7 (k = 7, 14, 21 e 28) além das bandas de ±1,96/√n. Na FACP (Figura 5.8), os picos significativos estão nas defasagens 1 (0,72) e 2 (−0,21), com atenuação rápida nas demais defasagens curtas e nova significância nos múltiplos semanais, o que sugere termos autorregressivos de baixa ordem com componentes sazonais de período 7. As ordens finais saem do AICc, e a reestimação em janela móvel absorve as variações lentas, dispensando diferenciações.
 :::
 
 ## Pilar 1 · Suporte técnico {data-tracker="PILAR 1 · SUPORTE TÉCNICO · H1"}
@@ -655,6 +905,39 @@ Hipótese H2 confirmada. Quatro crises foram detectadas no dia da notícia e cin
 :::
 
 
+## Pilar 1 · Oito dos 80 dias de alarme fora da pandemia são datas promocionais {data-tracker="PILAR 1 · DIAGNÓSTICO"}
+
+::: {.subtitulo}
+Basta filtrar promoções conhecidas, como a Cyber Monday, na rotina
+:::
+
+:::: {.ex .com-lado}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[16] Sistema de Alertas de Buscas Excessivas (eixo até 30) (1).png>){fig-alt="Série diária de 2013 a 2026 com eixo limitado a 30 pontos, previsão do SARIMA, intervalo de 95% e os alarmes de busca excessiva em vermelho"}
+:::
+
+::: {.ex-lado}
+[80]{.n} dias de alarme fora da pandemia
+
+[8]{.n} em datas promocionais, como a Cyber Monday
+
+[9]{.n} crises detectadas, todas com alarme
+
+::: {.sowhat}
+Filtrar promoções evita pausas indevidas e deixa só as crises.
+:::
+:::
+::::
+
+::: fonte
+Fonte: Google Trends; modelagem do grupo (R). Eixo limitado a 30 pontos; promoções em 2013 a 2015, 2017 a 2019, 2022 e 2024; pandemia (mar/2020 a jun/2021) sem previsão
+:::
+
+::: notes
+Figura 5.12 do relatório: com o eixo limitado a 30 pontos, evidencia-se a aderência da previsão pontual e da banda de 95% ao ciclo semanal e às estações nos dias normais. Fora da pandemia, datas promocionais como a Cyber Monday respondem por oito dos 80 dias de alarme (2013 a 2015, 2017 a 2019, 2022 e 2024). Ainda assim o monitor detecta todas as nove crises, bastando filtrar as promoções conhecidas na rotina, o que corresponde ao passo "Separar" da rotina diária.
+:::
+
+
 <!-- ================= 5 · PILAR 2 · DURAÇÃO ================= -->
 
 # Quanto tempo dura o efeito da crise? {data-num="02" background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
@@ -717,6 +1000,78 @@ A duração depende do tipo: 1 a 6 dias nas panes e até 19 nas demais
 
 ::: notes
 O AR(1) descreve o excesso de busca: quanto menor o $\hat{\phi}$, mais rápido o choque se dissipa. A meia-vida é h = ln(0,5)/ln($\hat{\phi}$). Os três apoios seguem a ordem: um caso (voo 1282), o conjunto das nove crises (H3) e a diferença por tipo (H4).
+:::
+
+## Pilar 2 · O SARIMA previa 11 a 13 pontos, mas a busca foi a cerca de 55 {data-tracker="PILAR 2 · DURAÇÃO"}
+
+::: {.subtitulo}
+No voo 1282, o modelo do normal não enxerga a crise nem o ritmo da queda
+:::
+
+:::: {.ex .com-lado}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[18] Voo 1282 - Previsão SARIMA.png>){fig-alt="Voo 1282: interesse de busca observado e previsão do SARIMA com intervalo de 95%, com a busca saltando para cerca de 55 pontos em 06/01/2024"}
+:::
+
+::: {.ex-lado}
+[11 a 13]{.n} pontos previstos pelo SARIMA
+
+[≈55]{.n} pontos observados em 06/01/2024
+
+[06/01]{.n} dia do alarme, um dia após a notícia
+
+::: {.sowhat}
+O SARIMA descreve só a rotina: o choque pede um modelo do excesso.
+:::
+:::
+::::
+
+::: fonte
+Fonte: Google Trends; modelagem do grupo (R). SARIMA ajustado até a véspera de 05/01/2024; intervalo de 95%
+:::
+
+::: notes
+Seção 5.2.1 do relatório. O SARIMA ajustado até a véspera do incidente prevê de 11 a 13 pontos, mas a busca diária salta para cerca de 55 em 06/01 e volta à faixa habitual por volta de 15/01. Como o SARIMA descreve apenas a rotina normal da marca, ele não consegue prever o ritmo de queda de um choque externo; por isso o excesso de atenção é isolado e modelado à parte.
+:::
+
+
+## Pilar 2 · O método separa a rotina do choque em três passos {data-tracker="PILAR 2 · DURAÇÃO"}
+
+::: {.subtitulo}
+O SARIMA dá o normal, o excesso isola a crise e o AR(1) projeta a queda
+:::
+
+::: {.ex .col}
+
+:::: {.grid3}
+::: {.card .fragment}
+<h4>1 · Patamar habitual</h4>
+<p class="kpi">45 dias</p>
+O SARIMA, ajustado até a véspera do incidente, projeta o patamar esperado $m_t$ para os 45 dias seguintes, em logaritmo.
+:::
+::: {.card .fragment}
+<h4>2 · Excesso de atenção</h4>
+<p class="kpi">28 dias</p>
+O excesso é $e_t=\log y_t-m_t$. O AR(1) sem constante é ajustado ao excesso dos 28 dias anteriores mais os dias de crise já observados.
+:::
+::: {.card .fragment}
+<h4>3 · Previsão combinada</h4>
+<p class="kpi">dia 0 a 6</p>
+A projeção do excesso é somada ao patamar e volta à escala original com correção log-normal, atualizada todo dia.
+:::
+::::
+
+::: {.sowhat-faixa .fragment}
+[E DAÍ?]{.rot} Só o excesso é projetado: a oscilação do dia a dia fica separada do efeito da crise.
+:::
+:::
+
+::: fonte
+Fonte: relatório (2026), seção 4.5, equações (4.3), (4.7) e (4.8)
+:::
+
+::: notes
+Olhar apenas para a busca bruta mistura a oscilação comum do dia a dia com o efeito da crise. Por isso o SARIMA projeta a linha de base m_t para os 45 dias seguintes, define-se o excesso e_t = log y_t − m_t e ajusta-se o AR(1) sem constante sobre os excessos dos 28 dias anteriores somados aos dias de crise já observados. A previsão combinada é exp(m_t + ê_t + σ²/2) e é atualizada diariamente do dia 0 ao dia 6. O critério de volta ao normal é o primeiro de sete dias consecutivos abaixo do limite superior de 95% do comportamento habitual.
 :::
 
 ## Pilar 2 · No voo 1282, o excesso de busca cai pela metade {data-tracker="PILAR 2 · DURAÇÃO"}
@@ -1135,6 +1490,54 @@ Fonte: Google Trends; BTS T100 (códigos AS e VX); séries padronizadas de 0 a 1
 Os passageiros crescem de 1 milhão em 2002 para 3,4 milhões em 2019, caem a 0,1 milhão em abril de 2020 e atingem 3,63 milhões em 2024. Em janeiro de 2024 ficam 13,3% abaixo de janeiro de 2023, no mês do voo 1282. O índice do Google Trends é relativo.
 :::
 
+## Pilar 3 · Suporte técnico · Estacionaridade {data-tracker="PILAR 3 · SUPORTE TÉCNICO · H6"}
+
+::: {.subtitulo}
+Antes (esquerda) e depois das diferenças (direita): o KPSS cai de 2,17 a 0,054
+:::
+
+::::: {.ex .tec}
+::: {.tec-eq}
+<span class="rot">DIFERENÇAS</span> $\displaystyle W_t=\nabla\nabla_{12}X_t=(1-B)(1-B^{12})\,X_t$ [$X_t$ é o logaritmo dos passageiros mensais; treino de jan/2002 a out/2012]{.leg}
+:::
+
+:::: {.tec-meio}
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[30] ln(Nº mensal de passageiros).png>){fig-alt="Logaritmo do número mensal de passageiros de 2002 a 2012, com tendência de alta e sazonalidade marcadas"}
+:::
+
+::: {.bloco-visual .img}
+![](<analise/Resultados/Versão sem título/[32] 2ª etapa de diferenciação de ln(Nº mensal de passageiros).png>){fig-alt="Logaritmo dos passageiros após a diferença simples e a diferença sazonal, oscilando em torno de zero"}
+:::
+::::
+
+:::: {.tec-diag}
+::: {.diag}
+[KPSS ANTES]{.dl} [2,17]{.dv} no logaritmo: tendência e sazonalidade
+:::
+
+::: {.diag}
+[ADF DEPOIS]{.dl} [−10,56]{.dv} com d = 1 e D = 1: sem raiz unitária
+:::
+
+::: {.diag}
+[KPSS DEPOIS]{.dl} [0,054]{.dv} abaixo de 0,463: estacionária
+:::
+::::
+
+::: {.sowhat-faixa}
+[E DAÍ?]{.rot} Uma diferença simples e uma sazonal bastam para estabilizar os passageiros, e o Airline se ajusta a essa série (H6).
+:::
+:::::
+
+::: fonte
+Fonte: BTS T100; modelagem do grupo (R); amostra de treino de jan/2002 a out/2012; valor crítico de 5% do KPSS igual a 0,463
+:::
+
+::: notes
+Hipótese H6. Na amostra de treino, o logaritmo dos passageiros apresenta tendência e sazonalidade marcadas (KPSS = 2,17). Aplicadas as diferenças simples e sazonal (d = 1 e D = 1), o ADF (−10,56) rejeita a raiz unitária e o KPSS (0,054) confirma a estacionaridade. Como apenas a defasagem 2 excede as bandas na FAC e na FACP, adota-se por parcimônia o modelo Airline.
+:::
+
 ## Pilar 3 · Suporte técnico {data-tracker="PILAR 3 · SUPORTE TÉCNICO · H6"}
 
 ::: {.subtitulo}
@@ -1334,6 +1737,46 @@ Fechamento da linha-chave: as três razões se apoiam em seis hipóteses, todas 
 :::
 
 
+## A regra supõe agilidade operacional e não mede a queda direta de passagens {data-tracker="SÍNTESE · LIMITAÇÕES"}
+
+::: {.subtitulo}
+Estudos futuros podem fechar essa lacuna
+:::
+
+::: {.ex .col}
+
+:::: {.grid3}
+::: {.card .fragment}
+<h4>Premissa operacional</h4>
+<p class="kpi">Imediata</p>
+A Alaska consegue suspender e reativar as campanhas digitais logo após o sinal de decisão.
+:::
+::: {.card .fragment}
+<h4>Limitação</h4>
+<p class="kpi">Separadas</p>
+Buscas e embarques são tratados em separado, sem medir a queda direta de passagens causada por cada incidente.
+:::
+::: {.card .fragment}
+<h4>Estudos futuros</h4>
+<p class="kpi">Intervenção</p>
+Análise de intervenção para estimar o efeito causal e o interesse de busca como variável antecedente da demanda aérea.
+:::
+::::
+
+::: {.sowhat-faixa .fragment}
+[E DAÍ?]{.rot} Hoje a busca define o prazo e os passageiros definem a intensidade; o efeito direto sobre as passagens é o próximo passo.
+:::
+:::
+
+::: fonte
+Fonte: relatório (2026), seções 3.1 e 6.3
+:::
+
+::: notes
+A premissa operacional do relatório é que a empresa tem agilidade técnica para suspender e reativar as campanhas digitais imediatamente após o sinal de decisão. A limitação é que a abordagem trata buscas e embarques de forma separada. Estudos futuros podem aplicar análise de intervenção para estimar o efeito causal e incluir o interesse de busca como variável antecedente da demanda aérea.
+:::
+
+
 <!-- ================= 7 · PRÓXIMOS PASSOS ================= -->
 
 # O que a Alaska faz na segunda-feira de manhã? {data-num="04" background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
@@ -1438,6 +1881,10 @@ O Google Trends reescala cada consulta pelo seu pico máximo e a agregação sua
 ### Busca diária
 
 ![](<analise/Resultados/Versão sem título/[01] Interesse de busca diário.png>){fig-alt="Interesse de busca diário de 2012 a 2026"}
+
+### Busca diária (eixo até 30)
+
+![](<analise/Resultados/Versão sem título/[01] Interesse de busca diário (eixo até 30) (1).png>){fig-alt="Interesse de busca diário de 2012 a 2026 com o eixo vertical limitado a 30 pontos"}
 
 ### Busca semanal
 
@@ -1553,6 +2000,54 @@ No Ljung-Box (p de 0,2642, 0,9997 e 0,6916)
 ### Airline
 
 ![](<analise/Resultados/Versão sem título/[41] Resíduos do Airline.png>){fig-alt="Resíduos do modelo Airline dos passageiros"}
+:::
+
+## Apêndice · Os resíduos do AR(1) e do Airline não mostram autocorrelação {visibility="hidden" data-tracker="APÊNDICE"}
+
+::: {.subtitulo}
+Ljung-Box de p = 0,9997 no AR(1) e de p = 0,69 no Airline
+:::
+
+::: panel-tabset
+### FAC do AR(1)
+
+![](<analise/Resultados/Versão sem título/[28] FAC dos resíduos do AR(1).png>){fig-alt="Função de autocorrelação dos resíduos do AR(1) do excesso de interesse"}
+
+### QQ do AR(1)
+
+![](<analise/Resultados/Versão sem título/[29] QQ-plot dos resíduos do AR(1).png>){fig-alt="Gráfico quantil-quantil dos resíduos do AR(1)"}
+
+### FAC do Airline
+
+![](<analise/Resultados/Versão sem título/[42] FAC dos resíduos do Airline.png>){fig-alt="Função de autocorrelação dos resíduos do modelo Airline"}
+
+### QQ do Airline
+
+![](<analise/Resultados/Versão sem título/[43] QQ-plot dos resíduos do Airline.png>){fig-alt="Gráfico quantil-quantil dos resíduos do modelo Airline"}
+:::
+
+## Apêndice · Sem diferenças, o logaritmo dos passageiros tem tendência e sazonalidade {visibility="hidden" data-tracker="APÊNDICE"}
+
+::: {.subtitulo}
+As diferenças simples e sazonal resolvem (d = 1 e D = 1)
+:::
+
+::: panel-tabset
+### Log dos passageiros
+
+![](<analise/Resultados/Versão sem título/[30] ln(Nº mensal de passageiros).png>){fig-alt="Logaritmo do número mensal de passageiros de 2002 a 2012"}
+
+### 1ª diferenciação
+
+![](<analise/Resultados/Versão sem título/[31] 1ª diferenciação de ln(Nº mensal de passageiros).png>){fig-alt="Primeira diferenciação do logaritmo do número mensal de passageiros"}
+
+### FAC do log
+
+![](<analise/Resultados/Versão sem título/[34] FAC de ln(Nº mensal de passageiros).png>){fig-alt="Função de autocorrelação do logaritmo do número mensal de passageiros"}
+
+### FACP do log
+
+![](<analise/Resultados/Versão sem título/[35] FACP de ln(Nº mensal de passageiros).png>){fig-alt="Função de autocorrelação parcial do logaritmo do número mensal de passageiros"}
 :::
 
 ## Apêndice · O Airline foi escolhido por parcimônia {visibility="hidden" data-tracker="APÊNDICE"}
