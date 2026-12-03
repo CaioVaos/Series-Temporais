@@ -84,7 +84,7 @@
 .reveal .slides section.dark{color:#fff}
 .reveal .slides section.dark h2,
 .reveal .slides section.dark h3{color:#fff}
-.reveal .slides section.dark[data-tracker]::before{color:var(--ciano)}
+.reveal .slides section.dark[data-tracker]::before{color:#D4F1F9}
 
 
 /* ========== 4. CAPA ========== */
@@ -93,7 +93,7 @@
   text-shadow:0 2px 24px rgba(8,47,74,.7);
 }
 #title-slide .subtitle{
-  color:var(--ciano);font:700 .7em var(--sans);
+  color:#D4F1F9;font:700 .7em var(--sans);
   letter-spacing:.08em;text-transform:uppercase;margin-top:1em;
 }
 #title-slide .quarto-title-authors,

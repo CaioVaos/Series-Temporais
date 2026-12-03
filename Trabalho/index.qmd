@@ -25,7 +25,7 @@
 #   analise/Resultados/Versão sem título/.
 # =====================================================================
 title: "Sincronize a publicidade com a atenção coletiva em meio à crise"
-subtitle: "O momento exato de de pausar e retomar as campanhas publicitárias"
+subtitle: "O momento exato de pausar e retomar as campanhas publicitárias"
 author: "Caio Salviano · Richard Melo · Pedro Frazão"
 date: 2026-12-04
 date-format: "DD/MM/YYYY"
