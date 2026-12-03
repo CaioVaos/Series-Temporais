@@ -24,8 +24,8 @@
 #   números só do relatório e das planilhas; figuras em
 #   analise/Resultados/Versão sem título/.
 # =====================================================================
-title: "Quanto tempo a Alaska Airlines deve esperar para retomar suas campanhas publicitárias após uma crise?"
-subtitle: "Consultoria estratégica"
+title: "Sincronize a publicidade com a atenção coletiva em meio à crise"
+subtitle: "O momento exato de de pausar e retomar as campanhas publicitárias"
 author: "Caio Salviano · Richard Melo · Pedro Frazão"
 date: 2026-12-04
 date-format: "DD/MM/YYYY"
@@ -426,9 +426,9 @@ A pausa vai de uma semana a cem dias
 
 :::: {.grid3}
 ::: {.card .fragment}
-<h4>Southwest Airlines</h4>
-<p class="kpi">abr → mai/2018</p>
-Interrompeu os anúncios após o voo 1380, em abril de 2018, e os retomou em meados de maio.
+<h4>Jeju Air (Sul-Coreana)</h4>
+<p class="kpi">1 semana</p>
+Retomaram as promoções uma semana após o acidente.
 :::
 ::: {.card .fragment}
 <h4>Singapore Airlines</h4>
@@ -436,9 +436,9 @@ Interrompeu os anúncios após o voo 1380, em abril de 2018, e os retomou em mea
 Aguardou cem dias após seu primeiro acidente.
 :::
 ::: {.card .fragment}
-<h4>Agências sul-coreanas (Jeju Air)</h4>
-<p class="kpi">1 semana</p>
-Retomaram as promoções uma semana após o acidente.
+<h4>Southwest Airlines</h4>
+<p class="kpi">2 meses</p>
+Interrompeu os anúncios após o voo 1380, em abril de 2018, e os retomou em meados de maio.
 :::
 ::::
 
@@ -922,13 +922,13 @@ O SARIMA(1,0,1)(2,0,0)$_7$ não rejeita ruído branco (p = 0,26) e sustenta H1
 
 :::: {.tec-meio}
 ::: {.card .tec-tab}
-| Parâmetro | Estimativa | Erro padrão | t |
+| Parâmetro | Estimativa | Erro padrão | p-valor |
 |:----------|-----:|-----:|-----:|
-| $\phi_1$ | 0,497 | 0,091 | 5,48 |
-| $\theta_1$ | 0,296 | 0,103 | 2,89 |
-| $\Phi_1$ | 0,214 | 0,067 | 3,20 |
-| $\Phi_2$ | 0,244 | 0,069 | 3,53 |
-| Média | 2,474 | 0,031 | 79,97 |
+| $\phi_1$ | 0,497 | 0,091 | < 0,001 |
+| $\theta_1$ | 0,296 | 0,103 | 0,004 |
+| $\Phi_1$ | 0,214 | 0,067 | < 0,01 |
+| $\Phi_2$ | 0,244 | 0,069 | < 0,001 |
+| Média | 2,474 | 0,031 | < 0,001 |
 :::
 
 ::: {.bloco-visual .img}
@@ -938,15 +938,15 @@ O SARIMA(1,0,1)(2,0,0)$_7$ não rejeita ruído branco (p = 0,26) e sustenta H1
 
 :::: {.tec-diag}
 ::: {.diag}
-[ADF]{.dl} [−6,92]{.dv} contra −2,88: sem raiz unitária
+[ADF]{.dl} [p < 0,001]{.dv} rejeita raiz unitária
 :::
 
 ::: {.diag}
-[KPSS]{.dl} [2,04]{.dv} acima de 0,463: oscilações suaves entre estações
+[KPSS]{.dl} [p < 0,01]{.dv} rejeita estacionariedade em nível
 :::
 
 ::: {.diag}
-[LJUNG-BOX]{.dl} [p = 0,26]{.dv} Q = 12,32, 14 lags: ruído branco
+[LJUNG-BOX]{.dl} [p = 0,26]{.dv} 14 lags: ruído branco
 :::
 ::::
 
@@ -1227,7 +1227,7 @@ Com $\hat{\phi}=0{,}841$, o excesso do voo 1282 cai pela metade em 4 dias (H3)
 
 :::: {.tec-diag}
 ::: {.diag}
-[LJUNG-BOX]{.dl} [p = 0,9997]{.dv} Q = 2,07, 14 lags: ruído branco
+[LJUNG-BOX]{.dl} [p = 0,9997]{.dv} 14 lags: ruído branco
 :::
 
 ::: {.diag}
@@ -1605,15 +1605,15 @@ Antes (esquerda) e depois das diferenças (direita): o KPSS cai de 2,17 a 0,054
 
 :::: {.tec-diag}
 ::: {.diag}
-[KPSS ANTES]{.dl} [2,17]{.dv} no logaritmo: tendência e sazonalidade
+[KPSS ANTES]{.dl} [p < 0,01]{.dv} rejeita estacionariedade
 :::
 
 ::: {.diag}
-[ADF DEPOIS]{.dl} [−10,56]{.dv} com d = 1 e D = 1: sem raiz unitária
+[ADF DEPOIS]{.dl} [p < 0,001]{.dv} rejeita raiz unitária
 :::
 
 ::: {.diag}
-[KPSS DEPOIS]{.dl} [0,054]{.dv} abaixo de 0,463: estacionária
+[KPSS DEPOIS]{.dl} [p > 0,10]{.dv} não rejeita estacionariedade
 :::
 ::::
 
@@ -1643,10 +1643,10 @@ O Airline, com $\hat{\theta}=-0{,}267$ e $\hat{\Theta}=-0{,}357$, captura o cicl
 
 :::: {.tec-meio}
 ::: {.card .tec-tab}
-| Parâmetro | Estimativa | t |
+| Parâmetro | Estimativa | p-valor |
 |:----------|-----:|-----:|
-| $\theta$ | −0,267 | −2,26 |
-| $\Theta$ | −0,357 | −3,11 |
+| $\theta$ | −0,267 | < 0,05 |
+| $\Theta$ | −0,357 | < 0,01 |
 
 Ambos significativos a 5%. Treino de jan/2002 a out/2012.
 :::
@@ -1658,11 +1658,11 @@ Ambos significativos a 5%. Treino de jan/2002 a out/2012.
 
 :::: {.tec-diag}
 ::: {.diag}
-[ADF]{.dl} [−10,56]{.dv} após as diferenças: sem raiz unitária
+[ADF]{.dl} [p < 0,001]{.dv} rejeita raiz unitária
 :::
 
 ::: {.diag}
-[KPSS]{.dl} [0,054]{.dv} abaixo de 0,463: estacionária
+[KPSS]{.dl} [p > 0,10]{.dv} não rejeita estacionariedade
 :::
 
 ::: {.diag}
@@ -2024,14 +2024,14 @@ O KPSS rejeita a estacionariedade
 ::: panel-tabset
 ### ADF e KPSS
 
-| Série | Teste | Hipótese nula | Observações | Estatística | Valor crítico de 5% | Rejeita H0? |
-|:---------------------------|:-----|:----------------------|-----:|-----:|-----:|:----:|
-| Interesse de busca | ADF | Raiz unitária | 210 | −6,9201 | −2,880 | Sim |
-| Interesse de busca | KPSS | Estacionária em nível | 210 | 2,0357 | 0,463 | Sim |
-| ln(Interesse de busca diário) | ADF | Raiz unitária | 210 | −6,6149 | −2,880 | Sim |
-| ln(Interesse de busca diário) | KPSS | Estacionária em nível | 210 | 2,3250 | 0,463 | Sim |
-| Excesso de interesse | ADF | Raiz unitária | 32 | −0,7569 | −2,930 | Não |
-| Excesso de interesse | KPSS | Estacionária em nível | 32 | 0,4700 | 0,463 | Sim |
+| Série | Teste | Hipótese nula | Observações | p-valor | Rejeita H0? |
+|:---------------------------|:-----|:----------------------|-----:|-----:|:----:|
+| Interesse de busca | ADF | Raiz unitária | 210 | < 0,001 | Sim |
+| Interesse de busca | KPSS | Estacionária em nível | 210 | < 0,01 | Sim |
+| ln(Interesse de busca diário) | ADF | Raiz unitária | 210 | < 0,001 | Sim |
+| ln(Interesse de busca diário) | KPSS | Estacionária em nível | 210 | < 0,01 | Sim |
+| Excesso de interesse | ADF | Raiz unitária | 32 | > 0,10 | Não |
+| Excesso de interesse | KPSS | Estacionária em nível | 32 | < 0,05 | Sim |
 
 ### ln do interesse
 
@@ -2047,13 +2047,13 @@ O KPSS rejeita a estacionariedade
 
 ### Parâmetros do SARIMA
 
-| Parâmetro | Estimativa | Erro padrão | t |
+| Parâmetro | Estimativa | Erro padrão | p-valor |
 |:----------|-----:|-----:|-----:|
-| ϕ₁ | 0,497 | 0,091 | 5,48 |
-| θ₁ | 0,296 | 0,103 | 2,89 |
-| Φ₁ | 0,214 | 0,067 | 3,20 |
-| Φ₂ | 0,244 | 0,069 | 3,53 |
-| Média | 2,474 | 0,031 | 79,97 |
+| ϕ₁ | 0,497 | 0,091 | < 0,001 |
+| θ₁ | 0,296 | 0,103 | 0,004 |
+| Φ₁ | 0,214 | 0,067 | < 0,01 |
+| Φ₂ | 0,244 | 0,069 | < 0,001 |
+| Média | 2,474 | 0,031 | < 0,001 |
 
 SARIMA(1,0,1)(2,0,0)₇ no logaritmo da busca; todos os parâmetros são significativos a 5%.
 :::
@@ -2067,11 +2067,11 @@ No Ljung-Box (p de 0,2642, 0,9997 e 0,6916)
 ::: panel-tabset
 ### Ljung-Box
 
-| Modelo | Série | Resíduos | Média | Variância | Defasagens | Ljung-Box | Valor p |
-|:---------------------------|:---------------------------|-----:|-----:|-----:|-----:|-----:|-----:|
-| SARIMA(1,0,1)(2,0,0)₇ | ln(Interesse de busca diário) | 210 | −0,0016 | 0,0098 | 14 | 12,3200 | 0,2642 |
-| AR(1) sem constante | Excesso de interesse | 32 | 0,0545 | 0,0852 | 14 | 2,0672 | 0,9997 |
-| Airline SARIMA(0,1,1)(0,1,1)₁₂ | ln(Nº mensal de passageiros em milhões) | 117 | 0,0000 | 0,0007 | 24 | 18,2417 | 0,6916 |
+| Modelo | Série | Resíduos | Média | Variância | Defasagens | Valor p |
+|:---------------------------|:---------------------------|-----:|-----:|-----:|-----:|-----:|
+| SARIMA(1,0,1)(2,0,0)₇ | ln(Interesse de busca diário) | 210 | −0,0016 | 0,0098 | 14 | 0,2642 |
+| AR(1) sem constante | Excesso de interesse | 32 | 0,0545 | 0,0852 | 14 | 0,9997 |
+| Airline SARIMA(0,1,1)(0,1,1)₁₂ | ln(Nº mensal de passageiros em milhões) | 117 | 0,0000 | 0,0007 | 24 | 0,6916 |
 
 ### SARIMA
 
