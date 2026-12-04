@@ -407,7 +407,7 @@ Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crise
 
 <div class="graf medio bloco-visual img"><img src="img/graf3/06_dia_semana.png" alt="Interesse de busca por dia da semana em porcentagem da média anual, um ponto por ano de 2012 a 2025, com a média dos anos"></div>
 
-<div class="fecho"><p>Por isso o SARIMA usa período de 7 dias e é reajustado toda semana.</p></div>
+<div class="fecho"><p>Por isso o SARIMA usa período de 7 dias.</p></div>
 
 ::: notes
 **Caio**
@@ -448,12 +448,16 @@ Nota: log do interesse de busca diário de 09/06/2023 a 04/01/2024.
 
 ## Os testes sustentam o SARIMA(1,0,1)(2,0,0)₇ do AICc {data-tracker="PILAR 1 · SUPORTE TÉCNICO · H1"}
 
+::: {.formula}
+$(1-\phi_1B)(1-\Phi_1B^7-\Phi_2B^{14})(\log y_t-\mu)=(1+\theta_1B)\,\varepsilon_t$, o SARIMA(1,0,1)(2,0,0)₇ no log do interesse de busca
+:::
+
 <p class="hb-leg"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg> sustenta o modelo &nbsp;&nbsp; <svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#DDE3EA" stroke="#0C446B" stroke-width="2"/><path d="M16 2 A14 14 0 0 1 16 30 Z" fill="#0C446B"/></svg> sustenta com ressalva</p>
 <div class="ck ">
 <div class="ck-lin"><div class="ck-rot"><b>FAC e FACP</b><span>dependência e ciclo</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p>picos nos lags 7, 14, 21 e 28, então o ciclo é semanal, com <b>período 7</b></p></div></div>
 <div class="ck-lin"><div class="ck-rot"><b>ADF</b><span>raiz unitária</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>p &lt; 0,001</b>, não há raiz unitária</p></div></div>
-<div class="ck-lin"><div class="ck-rot"><b>KPSS</b><span>estacionaridade em nível</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#DDE3EA" stroke="#0C446B" stroke-width="2"/><path d="M16 2 A14 14 0 0 1 16 30 Z" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>p &lt; 0,01</b>, a oscilação lenta do ano fica com a janela móvel, então <b>d = D = 0</b></p></div></div>
-<div class="ck-lin"><div class="ck-rot"><b>AICc no fable</b><span>ordem do modelo</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>SARIMA(1,0,1)(2,0,0)₇</b>, com coeficientes significativos a 5%</p></div></div>
+<div class="ck-lin"><div class="ck-rot"><b>KPSS</b><span>estacionaridade em nível</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#DDE3EA" stroke="#0C446B" stroke-width="2"/><path d="M16 2 A14 14 0 0 1 16 30 Z" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>p &lt; 0,01</b>, rejeita a estacionaridade em nível</p></div></div>
+<div class="ck-lin"><div class="ck-rot"><b>AICc</b><span>ordem do modelo</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>SARIMA(1,0,1)(2,0,0)₇</b>, com coeficientes significativos a 5%</p></div></div>
 <div class="ck-lin"><div class="ck-rot"><b>Ljung-Box</b><span>autocorrelação nos resíduos</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>p = 0,26</b> em 14 lags, compatível com ruído branco</p></div></div>
 <div class="ck-lin"><div class="ck-rot"><b>Intervalo de 95%</b><span>calibração da previsão</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p>cobriu <b>93,4%, 90,6% e 94,8%</b> dos dias em treino, validação e teste</p></div></div>
 </div>
@@ -472,6 +476,24 @@ Nota: as cinco primeiras linhas usam o log do interesse de busca nos 210 dias an
 :::
 
 
+## Os resíduos do SARIMA não têm autocorrelação {data-tracker="PILAR 1 · SUPORTE TÉCNICO · H1"}
+
+<div class="graf bloco-visual img"><img src="img/graf3/25_fac_residuos_sarima.png" alt="FAC dos resíduos do SARIMA da busca diária, com as bandas de confiança"></div>
+
+::: fonte
+Nota: FAC dos resíduos do SARIMA(1,0,1)(2,0,0)₇ ajustado no log do interesse de busca nos 210 dias antes do voo 1282.
+:::
+
+::: notes
+**Caio**
+
+- Reajuste semanal, todo dia fora da amostra
+- Faixa de 99%, ponto vermelho passou dela
+- Tracejado divide treino, validação e teste
+- Cinza, pandemia sem previsão
+:::
+
+
 ## O alarme só dispara acima da faixa de 99% da previsão {data-tracker="PILAR 1 · DIAGNÓSTICO · H1 E H2"}
 
 <div class="graf bloco-visual img"><img style="max-height:680px !important" src="img/graf3/16_monitor.png" alt="Sistema de alertas de buscas excessivas de 2013 a junho de 2026, com a previsão do SARIMA, o intervalo de 99%, a busca excessiva em vermelho e a divisão em treino, validação e teste"></div>
@@ -483,10 +505,12 @@ Nota: toda semana o SARIMA é reajustado com os 210 dias anteriores e prevê os 
 ::: notes
 **Caio**
 
-- Reajuste semanal, todo dia fora da amostra
-- Faixa de 99%, ponto vermelho passou dela
-- Tracejado divide treino, validação e teste
-- Cinza, pandemia sem previsão
+- 3 faixas por tipo, 9 pontos
+- Dia 0 com 95%, alarme com 99%
+- 4 escuros no dia, 5 claros no seguinte
+- Passar para o Richard
+
+*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
 :::
 
 
@@ -513,18 +537,13 @@ Nota: toda semana o SARIMA é reajustado com os 210 dias anteriores e prevê os 
 </div>
 
 ::: fonte
-Nota: a detecção é o primeiro dia com o interesse de busca acima do limite de 95% do comportamento habitual.
+Nota: o dia 0 é o primeiro dia com o interesse de busca acima do limite de 95%, e nas nove crises o alarme de 99% disparou nesse mesmo dia.
 :::
 
 ::: notes
-**Caio**
+**Richard**
 
-- 3 faixas por tipo, 9 pontos
-- Dia 0 com 95%, alarme com 99%
-- 4 escuros no dia, 5 claros no seguinte
-- Passar para o Richard
-
-*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
+- Bloco 2, cerca de uma semana
 :::
 
 
@@ -539,7 +558,9 @@ Cerca de uma semana, e menos nas panes de sistema.
 ::: notes
 **Richard**
 
-- Bloco 2, cerca de uma semana
+- SARIMA até a véspera, 45 dias
+- Excesso em log, AR um mede a queda
+- 7 dias dentro de 95%, refeita todo dia
 :::
 
 
@@ -554,15 +575,19 @@ Cerca de uma semana, e menos nas panes de sistema.
 ::: notes
 **Richard**
 
-- SARIMA até a véspera, 45 dias
-- Excesso em log, AR um mede a queda
-- 7 dias dentro de 95%, refeita todo dia
+- Um tipo por clique
+- Panes 1, 2 e 6, até 1 semana
+- Operação 19, segurança 17, até 3 semanas
+- 2059 e 1282, mesmo phi, 3 contra 17
+- Passar para o Caio
+
+*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
 :::
 
 
 ## A pausa vai até uma semana nas panes e até três nas demais {data-tracker="PILAR 2 · DURAÇÃO · H4"}
 
-<div class="gb-cab"><div></div><div></div><div>Dias até a volta</div><div><span class="chapeu">φ</span></div></div>
+<div class="gb-cab"><div></div><div></div><div>Dias até a volta</div><div><span class="chapeu">φ</span> do AR(1)</div></div>
 <div class="gb">
 <div class="gb-grupo fragment" data-fragment-index="1"><div class="gb-tipo">Pane de sistema<span>até 1 semana</span></div><div class="gb-linhas">
 <div class="gb-lin"><div class="gb-nome">Pane de outubro</div><div class="gb-trilha"><div class="gb-barra" style="width:25.0%"></div><span class="gb-val">6</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:31%"></div><span class="gb-val">0,31</span></div></div>
@@ -586,15 +611,10 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 :::
 
 ::: notes
-**Richard**
+**Caio**
 
-- Um tipo por clique
-- Panes 1, 2 e 6, até 1 semana
-- Operação 19, segurança 17, até 3 semanas
-- 2059 e 1282, mesmo phi, 3 contra 17
-- Passar para o Caio
-
-*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
+- Bloco 3, volta marcada no dia 2
+- Cruzar com pico de julho e agosto
 :::
 
 
@@ -609,8 +629,10 @@ Sim. No dia 2 já dá para marcar a volta e ver se cai no pico de julho e agosto
 ::: notes
 **Caio**
 
-- Bloco 3, volta marcada no dia 2
-- Cruzar com pico de julho e agosto
+- Escura observada, vermelha previsão 08/01
+- Tracejado azul é o limite de 95% do SARIMA
+- Prevista 22/01, observada 23/01
+- Dia 0 09/01, dia 1 19/01, dia 2 22/01
 :::
 
 
@@ -625,10 +647,9 @@ Nota: previsão combinada do SARIMA(1,0,1)(2,0,0)₇ com o AR(1) do excesso, fei
 ::: notes
 **Caio**
 
-- Escura observada, vermelha previsão 08/01
-- Tracejado azul é o limite de 95% do SARIMA
-- Prevista 22/01, observada 23/01
-- Dia 0 09/01, dia 1 19/01, dia 2 22/01
+- Eixos e linhas, 288 meses e média móvel de 3 meses
+- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
+- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
 :::
 
 
@@ -643,9 +664,10 @@ Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/20
 ::: notes
 **Caio**
 
-- Eixos e linhas, 288 meses e média móvel de 3 meses
-- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
-- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
+- Airline, Box e Jenkins, 2002 a 2025
+- Sem previsão de mar/2020 a mai/2021
+- Jul e ago 16% acima, jan interesse acima
+- Jan/2024 13,3% abaixo de jan/2023
 :::
 
 
@@ -653,7 +675,7 @@ Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/20
 
 <div class="graf bloco-visual img" style="--h:580px"><img style="max-height:580px !important" src="img/graf3/38_airline.png" alt="Número de passageiros e previsões mensais um passo à frente do modelo Airline, com intervalo de 95%, de 2002 a 2025"></div>
 
-<div class="fecho"><p>Julho e agosto têm uns 16% mais passageiros, e o interesse de busca sobe em janeiro.</p></div>
+<div class="fecho"><p>Em passageiros, julho e agosto ficam uns 16% acima do nível do ano, e o interesse de busca sobe em janeiro.</p></div>
 
 ::: fonte
 Nota: modelo Airline, SARIMA(0,1,1)(0,1,1)₁₂ no log dos passageiros, com previsões um mês à frente, reestimado a cada mês e sem previsão de mar/2020 a mai/2021. Sazonalidade da decomposição do log até fev/2020.
@@ -662,10 +684,10 @@ Nota: modelo Airline, SARIMA(0,1,1)(0,1,1)₁₂ no log dos passageiros, com pre
 ::: notes
 **Caio**
 
-- Airline, Box e Jenkins, 2002 a 2025
-- Sem previsão de mar/2020 a mai/2021
-- Jul e ago 16% acima, jan interesse acima
-- Jan/2024 13,3% abaixo de jan/2023
+- Treino 2002 a 2012 diferenciado
+- Diferença simples e sazonal
+- FAC dos resíduos dentro das bandas
+- Equação com theta chapéu significativos
 :::
 
 
@@ -687,10 +709,12 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 ::: notes
 **Caio**
 
-- Treino 2002 a 2012 diferenciado
-- Diferença simples e sazonal
-- FAC dos resíduos dentro das bandas
-- Equação com theta chapéu significativos
+- Separação temporal validação e teste
+- Erro 5,6 dias na validação e 1,4 no teste
+- Recálculo diário durante a crise
+- Três testes do Airline e R quadrado 0,936
+
+*Decorado* Pedro, com você na síntese.
 :::
 
 
@@ -724,14 +748,15 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 
 ::: notes
-**Caio**
+**Pedro**
 
-- Separação temporal validação e teste
-- Erro 5,6 dias na validação e 1,4 no teste
-- Recálculo diário durante a crise
-- Três testes do Airline e R quadrado 0,936
+- Uma hipótese por clique
+- 90,6 a 94,8%, nove crises, 7,1 dias
+- Panes até 6, outras até 19
+- 1 dia e 1,4, jul e ago, 0,936
+- Passar para o Richard
 
-*Decorado* Pedro, com você na síntese.
+*Decorado* Para fechar, o Richard mostra como isso vira rotina.
 :::
 
 
@@ -754,15 +779,10 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 </div>
 
 ::: notes
-**Pedro**
+**Richard**
 
-- Uma hipótese por clique
-- 90,6 a 94,8%, nove crises, 7,1 dias
-- Panes até 6, outras até 19
-- 1 dia e 1,4, jul e ago, 0,936
-- Passar para o Richard
-
-*Decorado* Para fechar, o Richard mostra como isso vira rotina.
+- Receber do Pedro
+- Segunda-feira de manhã, a rotina
 :::
 
 
@@ -777,8 +797,10 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Receber do Pedro
-- Segunda-feira de manhã, a rotina
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
 :::
 
 
@@ -786,7 +808,7 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 
 <p class="rt-rot">Na crise</p>
 <div class="rt-crise">
-<div class="rt-passo fragment" data-fragment-index="1"><div class="chev">Suspender</div><p class="rt-quando">Dia 0, alarme</p><p class="rt-acao">Parar as campanhas quando o interesse de busca passa do limite de 99%</p></div>
+<div class="rt-passo fragment" data-fragment-index="1"><div class="chev">Suspender</div><p class="rt-quando">Dia 0, alarme</p><p class="rt-acao">Parar as campanhas quando o alarme dispara e a crise é confirmada</p></div>
 <div class="rt-passo fragment" data-fragment-index="2"><div class="chev">Refazer a previsão</div><p class="rt-quando">Do dia 2 em diante, todo dia</p><p class="rt-acao">Refazer a previsão do AR(1) com o dado novo</p></div>
 <div class="rt-passo fragment" data-fragment-index="2"><div class="chev">Retomar</div><p class="rt-quando">Data prevista</p><p class="rt-acao">Voltar com as campanhas na data que o AR(1) marcou</p></div>
 </div>
@@ -799,10 +821,10 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
+
+*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
 :::
 
 
@@ -831,14 +853,6 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 :::
 ::::
 
-::: notes
-**Richard**
-
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
-
-*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
-:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
