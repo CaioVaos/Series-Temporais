@@ -698,7 +698,9 @@ Nota: modelo Airline, SARIMA(0,1,1)(0,1,1)₁₂ no log dos passageiros, com pre
 </div>
 
 ::: formula
-Airline, SARIMA(0,1,1)(0,1,1)₁₂, $(1-B)(1-B^{12})\,X_t=(1+\theta B)(1+\Theta B^{12})\,\varepsilon_t$, com $\hat{\theta}=-0{,}267$ e $\hat{\Theta}=-0{,}357$, os dois significativos a 5%
+Airline, SARIMA(0,1,1)(0,1,1)₁₂, $(1-B)(1-B^{12})\,X_t=(1+\theta B)(1+\Theta B^{12})\,\varepsilon_t$
+
+com $\hat{\theta}=-0{,}267$ e $\hat{\Theta}=-0{,}357$, os dois significativos a 5%
 :::
 
 ::: fonte
