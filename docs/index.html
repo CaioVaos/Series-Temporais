@@ -1611,6 +1611,18 @@ font:700 19px/1.2 var(--sans); white-space:nowrap; letter-spacing:.02em}
 .reveal .limpa.grande table td, .reveal .limpa.grande table th{padding:34px 34px 34px 0 !important}
 
 .reveal .slides section[data-tracker]::before{left:0 !important}
+
+.reveal .resp-topo{margin-top:40px; padding:26px 30px; border-radius:10px; background:var(--mck); color:#fff; font:700 32px/1.3 var(--sans)}
+.reveal .resp{margin-top:36px; border-top:2px solid var(--mck)}
+.reveal .resp-lin{display:grid; grid-template-columns:70px 640px 1fr; align-items:center; column-gap:24px; padding:30px 0; border-bottom:1px solid var(--fio)}
+.reveal .resp-lin p{margin:0}
+.reveal .resp-n{font:700 56px/1 var(--serif); color:var(--mck2)}
+.reveal .resp-q{font:700 30px/1.25 var(--sans); color:var(--mck)}
+.reveal .resp-a{font-size:29px; line-height:1.3; color:#1F2A36; text-wrap:pretty}
+.reveal .resp-lin.fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal .resp-lin.fragment:not(.visible){transform:translateY(12px)}
+.reveal .resp-lin.current-fragment{box-shadow:inset 4px 0 0 var(--mck2); padding-left:14px}
+.reveal .resp-topo{text-wrap:balance} .reveal .resp-lin{padding:36px 0}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -2165,6 +2177,62 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
+<section id="suspenda-as-campanhas-no-alarme-e-retome-na-data-do-ar1" class="slide level2" data-tracker="RESPOSTA">
+<h2>Suspenda as campanhas no alarme e retome na data do AR(1)</h2>
+<div class="resp-topo">
+Suspender as campanhas no alarme e retomar na data que o AR(1) prevê, refazendo a conta todo dia
+</div>
+<div class="resp">
+<div class="resp-lin fragment">
+<span class="resp-n">1</span>
+<p class="resp-q">
+A crise rompe o padrão do interesse de busca?
+</p>
+<p class="resp-a">
+Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crises.
+</p>
+</div>
+<div class="resp-lin fragment">
+<span class="resp-n">2</span>
+<p class="resp-q">
+Quanto tempo dura o efeito da crise?
+</p>
+<p class="resp-a">
+Cerca de uma semana, e menos nas panes de sistema.
+</p>
+</div>
+<div class="resp-lin fragment">
+<span class="resp-n">3</span>
+<p class="resp-q">
+Dá para decidir nos primeiros dias?
+</p>
+<p class="resp-a">
+Sim. No dia 2 já dá para marcar a volta.
+</p>
+</div>
+</div>
+<aside class="notes">
+<p><strong>Pedro</strong></p>
+<ul>
+<li>Um ramo por clique, depois os modelos</li>
+<li>Padrão, H1 e H2</li>
+<li>Duração, H3 e H4</li>
+<li>Retomada, H5 e H6, SARIMA, AR um e Airline</li>
+<li>Passar para o Caio</li>
+</ul>
+<p><em>Decorado</em> [clique] Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
 <section id="a-pergunta-central-se-divide-em-três-perguntas-e-seis-hipóteses" class="slide level2" data-tracker="HIPÓTESES">
 <h2>A pergunta central se divide em três perguntas e seis hipóteses</h2>
 <div class="diag">
@@ -2247,15 +2315,11 @@ SARIMA com AR(1) e Airline nos passageiros
 </div>
 </div>
 <aside class="notes">
-<p><strong>Pedro</strong></p>
+<p><strong>Caio</strong></p>
 <ul>
-<li>Um ramo por clique, depois os modelos</li>
-<li>Padrão, H1 e H2</li>
-<li>Duração, H3 e H4</li>
-<li>Retomada, H5 e H6, SARIMA, AR um e Airline</li>
-<li>Passar para o Caio</li>
+<li>Receber do Pedro</li>
+<li>Bloco 1, a resposta é sim</li>
 </ul>
-<p><em>Decorado</em> [clique] Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2278,8 +2342,9 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Receber do Pedro</li>
-<li>Bloco 1, a resposta é sim</li>
+<li>Cinza diário, vermelha média de 7 dias</li>
+<li>Nível 12, voo 1282 55, pane de julho 51</li>
+<li>Pandemia 4 a 5</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2301,9 +2366,9 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Cinza diário, vermelha média de 7 dias</li>
-<li>Nível 12, voo 1282 55, pane de julho 51</li>
-<li>Pandemia 4 a 5</li>
+<li>Ponto é um ano, traço vermelho é a média</li>
+<li>Terça 106%, sábado perto de 93%</li>
+<li>Período 7, reajuste semanal, 210 dias</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2330,9 +2395,10 @@ Por isso o SARIMA usa período de 7 dias e é reajustado toda semana.
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Ponto é um ano, traço vermelho é a média</li>
-<li>Terça 106%, sábado perto de 93%</li>
-<li>Período 7, reajuste semanal, 210 dias</li>
+<li>FAC e FACP nos 210 dias pré-crise</li>
+<li>Picos semanais 7 a 28 e lag 1 em 0,72</li>
+<li>Definição do SARIMA(1,0,1)(2,0,0)₇</li>
+<li>Tabela de estimativas significativas</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2394,10 +2460,10 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>FAC e FACP nos 210 dias pré-crise</li>
-<li>Picos semanais 7 a 28 e lag 1 em 0,72</li>
-<li>Definição do SARIMA(1,0,1)(2,0,0)₇</li>
-<li>Tabela de estimativas significativas</li>
+<li>FAC vista, direto aos testes</li>
+<li>ADF e KPSS com d e D em zero</li>
+<li>Ljung-Box com p de 0,26</li>
+<li>Cobertura de 95% calibrada</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2517,10 +2583,10 @@ cobriu <b>93,4%, 90,6% e 94,8%</b> dos dias em treino, validação e teste
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>FAC vista, direto aos testes</li>
-<li>ADF e KPSS com d e D em zero</li>
-<li>Ljung-Box com p de 0,26</li>
-<li>Cobertura de 95% calibrada</li>
+<li>Reajuste semanal, todo dia fora da amostra</li>
+<li>Faixa de 99%, ponto vermelho passou dela</li>
+<li>Tracejado divide treino, validação e teste</li>
+<li>Cinza, pandemia sem previsão</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2545,11 +2611,12 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Reajuste semanal, todo dia fora da amostra</li>
-<li>Faixa de 99%, ponto vermelho passou dela</li>
-<li>Tracejado divide treino, validação e teste</li>
-<li>Cinza, pandemia sem previsão</li>
+<li>3 faixas por tipo, 9 pontos</li>
+<li>Dia 0 com 95%, alarme com 99%</li>
+<li>4 escuros no dia, 5 claros no seguinte</li>
+<li>Passar para o Richard</li>
 </ul>
+<p><em>Decorado</em> E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2632,14 +2699,10 @@ Pane de sistema
 <p>Nota: a detecção é o primeiro dia com o interesse de busca acima do limite de 95% do comportamento habitual.</p>
 </div>
 <aside class="notes">
-<p><strong>Caio</strong></p>
+<p><strong>Richard</strong></p>
 <ul>
-<li>3 faixas por tipo, 9 pontos</li>
-<li>Dia 0 com 95%, alarme com 99%</li>
-<li>4 escuros no dia, 5 claros no seguinte</li>
-<li>Passar para o Richard</li>
+<li>Bloco 2, cerca de uma semana</li>
 </ul>
-<p><em>Decorado</em> E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2662,7 +2725,9 @@ display:block!important;
 <aside class="notes">
 <p><strong>Richard</strong></p>
 <ul>
-<li>Bloco 2, cerca de uma semana</li>
+<li>SARIMA até a véspera, 45 dias</li>
+<li>Excesso em log, AR um mede a queda</li>
+<li>7 dias dentro de 95%, refeita todo dia</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2740,10 +2805,13 @@ Data para retomar as campanhas
 <aside class="notes">
 <p><strong>Richard</strong></p>
 <ul>
-<li>SARIMA até a véspera, 45 dias</li>
-<li>Excesso em log, AR um mede a queda</li>
-<li>7 dias dentro de 95%, refeita todo dia</li>
+<li>Um tipo por clique</li>
+<li>Panes 1, 2 e 6, até 1 semana</li>
+<li>Operação 19, segurança 17, até 3 semanas</li>
+<li>2059 e 1282, mesmo phi, 3 contra 17</li>
+<li>Passar para o Caio</li>
 </ul>
+<p><em>Decorado</em> E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2961,15 +3029,11 @@ Voo 2059
 <p>Nota: <span class="math inline">\(\hat{\phi}\)</span> estimado no dia 2, dois dias depois da detecção, e os dias contam da detecção até o início da volta.</p>
 </div>
 <aside class="notes">
-<p><strong>Richard</strong></p>
+<p><strong>Caio</strong></p>
 <ul>
-<li>Um tipo por clique</li>
-<li>Panes 1, 2 e 6, até 1 semana</li>
-<li>Operação 19, segurança 17, até 3 semanas</li>
-<li>2059 e 1282, mesmo phi, 3 contra 17</li>
-<li>Passar para o Caio</li>
+<li>Bloco 3, volta marcada no dia 2</li>
+<li>Cruzar com pico de julho e agosto</li>
 </ul>
-<p><em>Decorado</em> E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2992,8 +3056,10 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Bloco 3, volta marcada no dia 2</li>
-<li>Cruzar com pico de julho e agosto</li>
+<li>Escura observada, vermelha previsão 08/01</li>
+<li>Tracejado azul é o limite de 95% do SARIMA</li>
+<li>Prevista 22/01, observada 23/01</li>
+<li>Dia 0 09/01, dia 1 19/01, dia 2 22/01</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3018,10 +3084,9 @@ display:block!important;
 <aside class="notes">
 <p><strong>Caio</strong></p>
 <ul>
-<li>Escura observada, vermelha previsão 08/01</li>
-<li>Tracejado azul é o limite de 95% do SARIMA</li>
-<li>Prevista 22/01, observada 23/01</li>
-<li>Dia 0 09/01, dia 1 19/01, dia 2 22/01</li>
+<li>Eixos e linhas, 288 meses e média móvel de 3 meses</li>
+<li>2002 a 2019 de 1 a 3,4 milhões com ciclo anual</li>
+<li>Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
