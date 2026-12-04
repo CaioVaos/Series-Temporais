@@ -777,10 +777,8 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Receber do Pedro
+- Segunda-feira de manhã, a rotina
 :::
 
 
@@ -801,8 +799,10 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
 :::
 
 
@@ -831,6 +831,14 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 :::
 ::::
 
+::: notes
+**Richard**
+
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
+
+*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
+:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
@@ -844,24 +852,12 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 Nota: decomposição clássica do log do interesse de busca mensal, de 2012 a 2019.
 :::
 
-## O excesso do voo 1282 cai como prevê o AR(1) {data-tracker="APÊNDICE"}
+## Os passageiros têm calendário previsível {data-tracker="APÊNDICE"}
 
-<div class="graf bloco-visual img"><img src="img/graf3/19_excesso_ar.png" alt="Excesso de busca do voo 1282 em log, com a previsão do AR(1) feita em 8 de janeiro e o intervalo de 95%"></div>
-
-::: fonte
-Nota: AR(1) ajustado com dados até 08/01/2024.
-:::
-
-## A avaliação completa das decisões, na validação e no teste {data-tracker="APÊNDICE"}
-
-::: {.limpa .grande}
-| Conjunto | Crises | Decisões | RMSE | MAE | Erro da data |
-|:--|:--|:--|:--|:--|:--|
-| Validação | 6 | 33 | 2,38 | 1,84 | 5,6 dias |
-| Teste | 3 | 9 | 1,56 | 1,05 | 1,4 dia |
-:::
+<div class="graf bloco-visual img"><img src="img/graf3/10_decomp_passageiros.png" alt="Decomposição do log do número mensal de passageiros em tendência, sazonalidade e ruído"></div>
 
 ::: fonte
-Nota: RMSE e MAE em pontos de interesse de busca nos 30 dias depois de cada decisão. Janelas de 210 dias para o SARIMA e de 28 dias para o AR(1), horizonte de 45 dias.
+Nota: decomposição do log dos passageiros mensais, até fev/2020.
 :::
+
 
