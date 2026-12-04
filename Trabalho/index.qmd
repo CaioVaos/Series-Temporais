@@ -379,7 +379,7 @@ execute:
 Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crises.
 
 ::: chips
-<span class="on">Diagnóstico</span><span>Duração</span><span>Decisão</span>
+<span class="on">Diagnóstico</span><span>Duração</span><span>Decisão</span><span>Próximos passos</span>
 :::
 
 ::: notes
@@ -533,7 +533,7 @@ Nota: a detecção é o primeiro dia com o interesse de busca acima do limite de
 Cerca de uma semana, e menos nas panes de sistema.
 
 ::: chips
-<span>Diagnóstico</span><span class="on">Duração</span><span>Decisão</span>
+<span>Diagnóstico</span><span class="on">Duração</span><span>Decisão</span><span>Próximos passos</span>
 :::
 
 ::: notes
@@ -603,7 +603,7 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 Sim. No dia 2 já dá para marcar a volta e ver se cai no pico de julho e agosto.
 
 ::: chips
-<span>Diagnóstico</span><span>Duração</span><span class="on">Decisão</span>
+<span>Diagnóstico</span><span>Duração</span><span class="on">Decisão</span><span>Próximos passos</span>
 :::
 
 ::: notes
@@ -766,6 +766,24 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 
 
+# O que a Alaska faz na segunda-feira de manhã? {data-num="04" background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
+
+Próximos passos, a rotina para suspender e retomar as campanhas.
+
+::: chips
+<span>Diagnóstico</span><span>Duração</span><span>Decisão</span><span class="on">Próximos passos</span>
+:::
+
+::: notes
+**Richard**
+
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
+:::
+
+
 ## Uma rotina de cinco passos organiza a pausa e a retomada {data-tracker="PRÓXIMOS PASSOS"}
 
 <p class="rt-rot">Na crise</p>
@@ -783,10 +801,8 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 ::: notes
 **Richard**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
 :::
 
 
@@ -815,12 +831,6 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 ::::
 
-::: notes
-**Richard**
-
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
-:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
