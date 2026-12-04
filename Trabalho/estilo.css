@@ -705,3 +705,681 @@
 
 /* "E DAÍ?" do slide técnico */
 .reveal .ex.tec .sowhat-faixa{flex:0 0 auto; margin-top:0; padding:12px 28px}
+
+/* =====================================================================
+   20. REVISÃO DE 04/12/2026
+   Padrão das consultorias (pesquisa em ../../pesquisa/padrao_consultoria.md)
+   - título em Georgia com algarismos alinhados e corpo em Arial, como no
+     template de cliente da McKinsey
+   - sem tracker, sem logo nos slides de conteúdo, sem "E DAÍ?", sem sombra
+     e sem degradê de enfeite nos slides de conteúdo
+   - linha de fonte de 16 px no canto inferior esquerdo, número do slide à direita
+   - camada escura leve atrás do texto da capa e dos divisores
+   ===================================================================== */
+:root{
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --sombra-card:none;
+  --sombra-destaque:none;
+}
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4{font-variant-numeric:lining-nums}
+.reveal table{font-variant-numeric:lining-nums tabular-nums}
+
+/* título e subtítulo */
+.reveal .slides section h2{font-size:1.38em; line-height:1.16; width:94%; margin:.35em 0 .45em; text-wrap:balance}
+.reveal .subtitulo{font:400 .8em var(--sans); color:var(--cinza); margin:-.15em 0 .8em; width:90%}
+
+/* sem tracker */
+.reveal .slides section[data-tracker]::before{content:none}
+
+/* rodapé com a logo do canto, como no deck original */
+.reveal .slide-number{font-size:16px !important}
+
+/* linha de fonte e nota */
+.reveal .fonte{bottom:-40px; font-size:16px; line-height:1.25; color:var(--cinza); max-width:88%}
+
+/* cards e blocos sem sombra, texto maior */
+.reveal .card, .reveal .bloco, .reveal .pir-col, .reveal .scq-col, .reveal .ex-lado, .reveal .hyp{box-shadow:none !important}
+.reveal .card{font-size:.76em}
+.reveal .ex-lado{font-size:.76em}
+.reveal .ex-lado .n{font-size:2.1em}
+
+/* conclusão em linha simples (no lugar da faixa "E DAÍ?") */
+.reveal .linha{margin-top:auto; padding:14px 0 0; border-top:2px solid var(--azul-claro); font-size:.8em; line-height:1.35; color:var(--navy)}
+.reveal .linha p{margin:0}
+
+/* abertura do pilar sem o painel lateral */
+.reveal .pilar.sem-lado{grid-template-columns:1fr; height:560px}
+.reveal .bloco{font-size:.76em}
+.reveal .bloco h4{font-size:1.1em; line-height:1.2}
+
+/* resumo executivo: caixa da recomendação em cor sólida */
+.reveal .pir-topo{background:var(--navy)}
+
+/* S-C-Q sem as letras vazadas */
+.reveal .scq-letra{display:none}
+.reveal .scq-col{font-size:.84em; min-height:520px}
+
+
+/* divisores como no deck original, com o número vazado e as pílulas dos pilares */
+
+/* hipóteses: rótulos sem caixa alta espaçada */
+.reveal .bgrp-s{text-transform:none; letter-spacing:0; font-size:.7em}
+
+/* rotina: cabeçalho sem caixa alta espaçada */
+.reveal .np-head{text-transform:none; letter-spacing:0; font-size:.82em}
+.reveal .np-rodape .rot{letter-spacing:0}
+
+/* layouts novos da revisão */
+.reveal .ex.duas-figs{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; column-gap:28px; row-gap:16px; height:560px}
+.reveal .ex.duas-figs .figs{display:flex; flex-direction:column; min-height:0}
+.reveal .ex.duas-figs .figs .bloco-visual.img{flex:1; min-height:0}
+.reveal .ex.duas-figs .linha{grid-column:1 / -1; margin-top:0}
+.reveal .fig-tit{font:700 .6em var(--sans); color:var(--navy); margin:0 0 8px}
+.reveal .fig-tit p{margin:0}
+.reveal .tec-meio.tres{grid-template-columns:1fr 1fr 1fr}
+.reveal .tec-meio.erro{grid-template-columns:1.7fr 1fr}
+.reveal .ex.tec .linha{margin-top:0; padding-top:10px; font-size:.72em}
+.reveal .tec-eq .rot, .reveal .tec-diag .dl{letter-spacing:0; text-transform:none}
+.reveal .np.tres{font-size:.76em}
+.reveal .np.tres .np-head, .reveal .np.tres .np-row{grid-template-columns:1.6fr 5fr 2.4fr}
+.reveal .np.tres .np-row{min-height:74px}
+.reveal .ex.col .linha{flex:0 0 auto}
+.reveal .ex.col > table{font-size:.66em}
+.reveal .hyp .teste{display:block; margin-top:6px}
+
+/* correções da 1ª rodada visual */
+.reveal *{font-variant-numeric:lining-nums !important}
+.reveal table, .reveal table *{font-variant-numeric:lining-nums tabular-nums !important}
+.reveal .bgrp .hyp > div:only-of-type{max-height:none !important; opacity:1 !important; display:flex !important; justify-content:flex-start !important; margin-top:0 !important}
+.reveal .bgrp .hyp{font-size:.7em}
+.reveal .pilar.sem-lado{height:440px}
+.reveal .scq-col{min-height:440px}
+.reveal .ex.col .grid3{flex:0 0 auto}
+.reveal .ex.col .grid3 .card{min-height:300px; justify-content:flex-start}
+.reveal .ex.duas-figs{height:640px}
+
+/* corpo maior para projetor (28 px ou mais quando cabe) */
+.reveal .slides .bgrp-s{text-transform:none !important; letter-spacing:0 !important; font-size:.72em !important}
+.reveal .slides .bgrp .hyp{font-size:.86em !important}
+.reveal .slides .bgrp-txt{font-size:.72em !important}
+.reveal .card{font-size:.9em}
+.reveal .ex.col .grid3 .card{font-size:.9em !important; min-height:320px}
+.reveal .scq-col{font-size:.95em}
+.reveal .scq-dado p{font-size:.72em}
+.reveal .pilar-corpo .bloco{font-size:.9em}
+.reveal .pir-col{font-size:.84em}
+.reveal .ex-lado{font-size:.86em}
+.reveal .linha{font-size:.9em}
+.reveal .ex.col > table{font-size:.8em}
+.reveal .ex.col > table th, .reveal .ex.col > table td{padding:9px 16px}
+.reveal .np.tres{font-size:.92em}
+.reveal .grid3 > .hyp{font-size:.82em}
+.reveal .fig-tit{font-size:.7em}
+
+/* ocupar a altura útil (2ª rodada visual) */
+.reveal .pilar.sem-lado{height:620px}
+.reveal .pilar-corpo .bloco h4{font-size:1.12em}
+.reveal .bloco-dado .num-g{font-size:3.4em}
+.reveal .bloco-dado .par .num-g{font-size:2.5em}
+.reveal .bloco-dado .par.tres .num-g{font-size:1.95em}
+.reveal .bloco-dado .leg, .reveal .bloco-dado .nota{font-size:.86em}
+.reveal .ex.col .grid3 .card{min-height:470px !important}
+.reveal .ex.col .grid3 .card .kpi{font-size:2.2em; margin:.25em 0 .35em}
+.reveal .scq-col{min-height:560px}
+.reveal .grid3 > .hyp{font-size:.9em; min-height:300px}
+.reveal .np.tres .np-row{min-height:94px}
+.reveal .subtitulo + .ex.com-lado{height:540px}
+.reveal .ex-lado{gap:28px}
+.reveal .pilar-corpo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reveal .pilar.sem-lado{height:660px}
+.reveal .bloco-dado .par .num-g{font-size:2.2em}
+.reveal .bloco-dado .par.tres .num-g{font-size:1.8em}
+.reveal .bloco-dado .par .item{min-width:0}
+.reveal .bloco-dado .num-g{font-size:3em}
+.reveal .bloco-dado .par .num-g{font-size:1.85em}
+.reveal .bloco-dado .par.tres .num-g{font-size:1.5em}
+.reveal .bloco-dado .par .item{padding:0 14px}
+.reveal .ex.col.cards{height:640px}
+.reveal .ex.col.cards .grid3{flex:1 1 auto}
+.reveal .ex.col.cards .grid3 .card{font-size:1em !important; min-height:0 !important}
+.reveal .ex.col.cards .grid3 .card .kpi{font-size:2.4em}
+
+/* =====================================================================
+   21. REDESENHO (04/12/2026, segunda rodada)
+   ===================================================================== */
+
+
+/* =====================================================================
+   22. COMPONENTES DO REDESENHO (pesquisa/layout_consultoria.md e
+   pesquisa/auditoria_ia_deck.md). Linhas na largura toda, gráfico
+   na largura toda com anotação direta, árvore da esquerda para a
+   direita, tabela sem grade, canto reto, sem sombra, um destaque só.
+   Cores dos pôsteres do professor (azul McKinsey 002B5C, 3A6FB0, cinza 4D4D4D).
+   ===================================================================== */
+:root{--mck:#002B5C; --mck2:#3A6FB0; --cz:#4D4D4D; --cz2:#8A9099; --fio:#C9CED4; --verm:#C8102E}
+.reveal{color:#1F2A36}
+.reveal h1,.reveal h2,.reveal h3{color:var(--mck)}
+.reveal .slides section h2{font-size:42px; line-height:1.16; margin:22px 0 18px; width:96%}
+.reveal .plot-expand{display:none !important}
+.reveal .slides section .fonte{font-size:16px; color:var(--cz)}
+
+/* gráfico na largura toda */
+.reveal .graf{margin:0; line-height:0}
+.reveal .graf p{margin:0}
+.reveal .graf img{display:block; width:100%; height:auto; max-height:620px; object-fit:contain; object-position:left top; margin:0 !important; border:0 !important; box-shadow:none !important; background:none}
+.reveal .graf.medio img{max-height:540px}
+.reveal .graf.curto img{max-height:420px}
+
+/* frase de fecho embaixo do gráfico */
+.reveal .fecho{margin-top:14px; padding-top:12px; border-top:1px solid var(--fio); font-size:27px; line-height:1.35; color:var(--mck)}
+.reveal .fecho p{margin:0}
+
+/* linhas de texto na largura toda */
+.reveal .linhas{margin-top:26px; border-top:1px solid var(--fio)}
+.reveal .lin{display:grid; grid-template-columns:var(--col, 1fr); column-gap:40px; padding:24px 0; border-bottom:1px solid var(--fio); align-items:baseline}
+.reveal .lin.com-rot{--col:300px 1fr}
+.reveal .lin p{margin:0}
+.reveal .lin .forte{font-weight:700; color:var(--mck); font-size:32px; line-height:1.25}
+.reveal .lin .apoio{display:block; font-size:28px; line-height:1.35; color:var(--cz); margin-top:8px}
+.reveal .lin .rot{font:700 28px/1.25 var(--sans); color:var(--mck)}
+.reveal .lin .rot .n{display:inline-block; min-width:34px; color:var(--mck2)}
+
+/* gráfico com texto ao lado (situação, complicação e pergunta) */
+.reveal .duas{display:grid; grid-template-columns:500px 1fr; column-gap:44px; align-items:start; margin-top:8px}
+.reveal .duas .texto p{margin:0 0 26px; font-size:28px; line-height:1.38; color:var(--cz)}
+.reveal .duas .texto p.perg{margin-top:34px; padding-top:22px; border-top:1px solid var(--fio); font-weight:700; font-size:31px; color:var(--mck)}
+
+/* árvore de perguntas e hipóteses, da esquerda para a direita */
+.reveal .arvore{display:grid; grid-template-columns:300px 1fr; column-gap:54px; align-items:center; margin-top:16px}
+.reveal .raiz{position:relative; font:700 30px/1.25 var(--sans); color:var(--mck); padding:18px 20px; border:2px solid var(--mck)}
+.reveal .raiz::after{content:""; position:absolute; top:50%; right:-56px; width:54px; border-top:2px solid var(--cz2)}
+.reveal .ramos{position:relative; display:flex; flex-direction:column; gap:18px; padding-left:40px}
+.reveal .ramos::before{content:""; position:absolute; left:0; top:78px; bottom:78px; border-left:2px solid var(--cz2)}
+.reveal .ramo{position:relative; display:grid; grid-template-columns:330px 1fr 250px; column-gap:30px; align-items:center; min-height:156px; border-bottom:1px solid var(--fio)}
+.reveal .ramo:last-child{border-bottom:0}
+.reveal .ramo::before{content:""; position:absolute; left:-40px; top:50%; width:38px; border-top:2px solid var(--cz2)}
+.reveal .ramo .perg{font:700 28px/1.25 var(--sans); color:var(--mck)}
+.reveal .ramo .hips{border-left:2px solid var(--cz2); padding-left:22px}
+.reveal .ramo .hips p{margin:8px 0; font-size:26px; line-height:1.3; color:#1F2A36}
+.reveal .ramo .hips b{color:var(--mck); margin-right:8px}
+.reveal .ramo .mod{font-size:22px; line-height:1.3; color:var(--cz)}
+
+/* divisor de seção com a pergunta atual acesa */
+.reveal .agenda{margin-top:40px; border-top:1px solid var(--fio)}
+.reveal .ag{display:grid; grid-template-columns:60px 1fr; padding:26px 0 26px 22px; border-bottom:1px solid var(--fio); font-size:30px; color:#A7AEB6; border-left:6px solid transparent}
+.reveal .ag p{margin:0}
+.reveal .ag.on{color:var(--mck); font-weight:700; border-left-color:var(--mck)}
+
+/* tabela limpa (cabeçalho em negrito com fio escuro, linhas cinza finas, sem grade e sem zebra) */
+.reveal .limpa table{width:100% !important; border-collapse:collapse !important; font-size:25px !important; margin:10px 0 0 !important; box-shadow:none !important}
+.reveal .limpa table thead tr, .reveal .limpa table tr{background:none !important}
+.reveal .limpa table th{background:none !important; color:var(--mck) !important; font-weight:700 !important; text-align:left !important; border:0 !important; border-bottom:2px solid var(--mck) !important; padding:10px 16px 10px 0 !important; font-size:24px !important; text-transform:none !important; letter-spacing:0 !important}
+.reveal .limpa table td{background:none !important; border:0 !important; border-bottom:1px solid var(--fio) !important; padding:13px 16px 13px 0 !important; color:#1F2A36 !important; vertical-align:top; line-height:1.3}
+.reveal .limpa table td:first-child{font-weight:700; color:var(--mck) !important}
+.reveal .limpa table tr.grupo td{font-weight:700; color:var(--cz) !important; font-size:21px; padding-top:20px !important; border-bottom:1px solid var(--cz2) !important}
+.reveal .limpa.num table td:nth-child(n+3), .reveal .limpa.num table th:nth-child(n+3){text-align:left !important}
+
+/* fórmula numa linha só */
+.reveal .formula{font-size:26px; color:var(--cz); margin:0 0 8px}
+.reveal .formula p{margin:0}
+
+/* slide final */
+.reveal .fim-frase{font:700 50px/1.18 var(--serif); color:var(--mck); width:78%; margin:150px 0 70px}
+.reveal .fim-nomes{display:flex; gap:70px; border-top:1px solid var(--fio); padding-top:26px}
+.reveal .fim-nomes p{margin:0; font-size:26px; line-height:1.4; color:var(--cz)}
+.reveal .fim-nomes b{display:block; font-size:29px; color:var(--mck)}
+
+/* apêndice */
+.reveal .apendice-rot{font:700 22px var(--sans); color:var(--cz2); margin:0}
+
+/* letra de projetor (2ª passada do redesenho) */
+.reveal .slides section h2{font-size:44px}
+.reveal .lin{padding:32px 0}
+.reveal .lin .forte{font-size:37px}
+.reveal .lin .apoio{font-size:31px; margin-top:10px}
+.reveal .lin .rot{font-size:31px}
+.reveal .lin.com-rot{--col:340px 1fr}
+.reveal .duas{grid-template-columns:520px 1fr}
+.reveal .duas .texto p{font-size:30px}
+.reveal .duas .texto p.perg{font-size:33px}
+.reveal .fecho{font-size:30px; margin-top:18px; padding-top:16px}
+.reveal .arvore{grid-template-columns:330px 1fr; margin-top:22px}
+.reveal .raiz{font-size:30px}
+.reveal .ramo{grid-template-columns:330px 1fr 260px; min-height:176px}
+.reveal .ramos::before{top:88px; bottom:88px}
+.reveal .ramo .perg{font-size:30px}
+.reveal .ramo .hips p{font-size:28px; margin:10px 0}
+.reveal .ramo .mod{font-size:24px}
+.reveal .agenda{margin-top:70px}
+.reveal .ag{font-size:36px; padding:38px 0 38px 26px; grid-template-columns:70px 1fr}
+.reveal .limpa table{font-size:28px !important}
+.reveal .limpa table th{font-size:26px !important; padding:12px 18px 12px 0 !important}
+.reveal .limpa table td{padding:16px 18px 16px 0 !important}
+.reveal .limpa table tr.grupo td{font-size:23px; padding-top:24px !important}
+.reveal .formula{font-size:30px; margin-bottom:14px}
+.reveal .graf img{max-height:660px}
+.reveal .graf.medio img{max-height:590px}
+.reveal .graf.curto img{max-height:470px}
+.reveal .fim-nomes p{font-size:28px}
+.reveal .fim-nomes b{font-size:32px}
+
+/* margem lateral de verdade (auditoria v2) */
+.reveal .slides > section:not(#title-slide), .reveal .slides > section > section{padding:0 44px !important; box-sizing:border-box}
+.reveal .slides section .fonte{left:44px !important}
+/* linha de fonte dentro do slide, no pé */
+.reveal .slides section .fonte{bottom:4px !important; top:auto !important}
+.reveal .limpa.compacta table td{padding:11px 18px 11px 0 !important}
+
+/* =====================================================================
+   23. ÁRVORE EM DIAGRAMA (como a Figura 3.1 do relatório e a Figure 1-2
+   de The McKinsey Mind), divisores com o ramo atual aceso (Figure 1-3)
+   e o movimento de entrada do deck original nos componentes novos
+   ===================================================================== */
+.reveal .diag{display:grid; grid-template-columns:300px 1fr; align-items:center; margin-top:22px}
+.reveal .d-raiz{position:relative; margin-right:36px; padding:22px 22px; background:var(--mck); color:#fff; font:700 28px/1.3 var(--sans)}
+.reveal .d-raiz::after{content:""; position:absolute; top:50%; right:-36px; width:36px; border-top:2px solid #8A9099}
+.reveal .d-ramos{position:relative; display:flex; flex-direction:column; gap:22px; padding-left:36px}
+.reveal .d-ramos::before{content:""; position:absolute; left:0; top:90px; bottom:90px; border-left:2px solid #8A9099}
+.reveal .d-ramo{position:relative; display:grid; grid-template-columns:340px 1fr; align-items:center; height:180px}
+.reveal .d-ramo::before{content:""; position:absolute; left:-36px; top:50%; width:36px; border-top:2px solid #8A9099}
+.reveal .d-perg{position:relative; margin-right:28px; padding:16px 20px; background:#E9ECEF; border:1.5px solid #9AA3AD}
+.reveal .d-perg p{margin:0; font:700 27px/1.25 var(--sans); color:var(--mck)}
+.reveal .d-perg p.d-mod{margin-top:8px; font:400 21px/1.3 var(--sans); color:var(--cz)}
+.reveal .d-perg::after{content:""; position:absolute; top:50%; right:-30px; width:28px; border-top:2px solid #8A9099}
+.reveal .d-hips{position:relative; display:flex; flex-direction:column; gap:14px; padding-left:28px}
+.reveal .d-hips::before{content:""; position:absolute; left:0; top:39px; bottom:39px; border-left:2px solid #8A9099}
+.reveal .d-h{position:relative; height:78px; display:flex; align-items:center; padding:0 18px; background:#fff; border:1.5px solid #9AA3AD}
+.reveal .d-h::before{content:""; position:absolute; left:-28px; top:50%; width:28px; border-top:2px solid #8A9099}
+.reveal .d-h p{margin:0; font-size:25px; line-height:1.25; color:#1F2A36}
+.reveal .d-h b{color:var(--mck); margin-right:6px}
+
+/* divisor: a mesma árvore com o ramo da seção aceso e o resto apagado */
+.reveal .diag.foco{margin-top:34px}
+.reveal .diag.foco .d-ramo:not(.on){opacity:.28}
+.reveal .diag.foco .d-ramo.on .d-perg{border:2.5px solid var(--mck); background:#DCE6F0}
+.reveal .diag.foco .d-ramo.on .d-h{border:2.5px solid var(--mck)}
+
+/* entrada dos componentes novos com a mesma curva e a subida curta do original */
+.reveal :is(.lin, .d-ramo, .fecho, .duas .texto p, .limpa tr).fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal :is(.lin, .d-ramo, .fecho, .duas .texto p, .limpa tr).fragment:not(.visible){transform:translateY(12px)}
+.reveal .d-mod.fragment{transition:opacity .6s ease, max-height .7s var(--ease); max-height:0; overflow:hidden; display:block}
+.reveal .d-mod.fragment.visible{max-height:80px}
+/* o item que acabou de entrar ganha um filete, como no original */
+.reveal .lin.current-fragment{box-shadow:inset 4px 0 0 var(--mck2); padding-left:18px; transition:box-shadow .7s var(--ease), padding .7s var(--ease)}
+.reveal .d-ramo.current-fragment .d-perg{box-shadow:inset 4px 0 0 var(--mck2)}
+.reveal .limpa tr.current-fragment td:first-child{box-shadow:inset 4px 0 0 var(--mck2); padding-left:12px !important}
+
+/* gráficos com o botão de ampliar do deck original, discreto até passar o mouse */
+.reveal .graf.bloco-visual{display:block !important; position:relative; flex:none; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; text-align:left; width:fit-content; max-width:100%}
+.reveal .graf .plot-expand{display:flex !important; opacity:.3}
+.reveal .graf .plot-expand:hover{opacity:1}
+.reveal .graf.bloco-visual{width:100% !important}
+.reveal .graf.bloco-visual.img img{position:static !important; inset:auto !important; width:100% !important; height:auto !important; padding:0 !important; box-sizing:content-box !important; object-fit:contain !important; object-position:left top !important; background:none !important; border-radius:0 !important}
+.reveal .graf.bloco-visual.img{height:auto !important; min-height:0 !important; overflow:visible !important}
+.reveal .graf.bloco-visual.img img{width:auto !important; max-width:100% !important; max-height:640px !important}
+.reveal .graf.medio.bloco-visual.img img{max-height:580px !important}
+.reveal .graf.curto.bloco-visual.img img{max-height:470px !important}
+.reveal .graf.bloco-visual{width:fit-content !important}
+.reveal .duas .graf.bloco-visual.img img{max-height:600px !important}
+
+/* =====================================================================
+   24. COMPONENTES COPIADOS DE SLIDES REAIS (pesquisa/referencias_slides)
+   barras em dias (MGI PIIE p08 e p13), checklist com bola de Harvey
+   (IACPM p09, NYCHA p101), linha do tempo por tipo (Stop TB p25, Bain p07,
+   COVID p12, BMG p19), barras agrupadas com referência (PIIE p13, Dallas p22),
+   divisão de períodos com número grande (COVID p21)
+   ===================================================================== */
+.reveal .unid{margin:2px 0 14px; font-size:24px; color:var(--cz)}
+.reveal .barras{border-top:2px solid var(--mck)}
+.reveal .br{display:grid; grid-template-columns:31% 1fr; column-gap:30px; align-items:center; padding:24px 0; border-bottom:1px solid var(--fio)}
+.reveal .br-rot b{display:block; font-size:30px; color:var(--mck)}
+.reveal .br-rot span{display:block; margin-top:4px; font-size:23px; line-height:1.25; color:var(--cz)}
+.reveal .br-trilha{display:flex; align-items:center; height:56px}
+.reveal .br-barra{height:46px; background:var(--mck2)}
+.reveal .br-val{margin-left:16px; font:700 30px var(--sans); color:var(--mck); white-space:nowrap}
+.reveal .br.fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal .br.fragment:not(.visible){transform:translateY(12px)}
+.reveal .br.fragment .br-barra{transform-origin:left center; transition:transform .9s var(--ease) .15s}
+.reveal .br.fragment:not(.visible) .br-barra{transform:scaleX(0)}
+
+.reveal .hb-leg{margin:-4px 0 8px; text-align:right; font-size:22px; color:var(--cz)}
+.reveal .hb-leg svg{width:22px; height:22px; vertical-align:-4px}
+.reveal .ck{border-top:2px solid var(--mck)}
+.reveal .ck-lin{display:grid; grid-template-columns:27% 64px 1fr; column-gap:18px; align-items:center; padding:15px 0; border-bottom:1px solid var(--fio)}
+.reveal .ck-rot b{display:block; font-size:27px; line-height:1.2; color:var(--mck)}
+.reveal .ck-rot span{display:block; font-size:22px; color:var(--cz)}
+.reveal .ck-bola svg{display:block; width:38px; height:38px}
+.reveal .ck-txt p{margin:0; font-size:26px; line-height:1.3; color:#1F2A36}
+.reveal .ck-txt b{color:var(--mck)}
+.reveal .ck.alto .ck-lin{padding:34px 0}
+.reveal .ck.compacto .ck-lin{padding:9px 0}
+.reveal .ck.compacto .ck-txt p{font-size:24px}
+.reveal .ck.compacto .ck-rot b{font-size:25px}
+
+.reveal .tl{margin-top:4px}
+.reveal .tl-cab{display:grid; grid-template-columns:18% 1fr}
+.reveal .tl-anos{position:relative; height:34px}
+.reveal .tl-anos span{position:absolute; padding-left:8px; font:700 22px var(--sans); color:var(--mck)}
+.reveal .tl-faixa{display:grid; grid-template-columns:18% 1fr; height:168px; border-top:1px solid var(--fio)}
+.reveal .tl-faixa:last-child{border-bottom:1px solid var(--fio)}
+.reveal .tl-tipo{display:flex; align-items:center; font:700 26px var(--sans); color:var(--mck)}
+.reveal .tl-eixo{position:relative; height:100%}
+.reveal .tl-eixo i{position:absolute; top:0; bottom:0; border-left:1px solid #E3E7EB}
+.reveal .tl-eixo::after{content:""; position:absolute; left:0; right:0; top:50%; border-top:2px solid #C9CED4}
+.reveal .tl-pt{position:absolute; top:50%; z-index:2; width:20px; height:20px; border-radius:50%; transform:translate(-50%,-50%)}
+.reveal .tl-pt.mesmo{background:var(--mck)}
+.reveal .tl-pt.seguinte, .reveal .tl-pt.azul{background:var(--mck2)}
+.reveal .tl-pt.cinza{background:#9AA3AD}
+.reveal .tl-rot{position:absolute; white-space:nowrap; font-size:22px; line-height:1.15; color:#1F2A36}
+.reveal .tl-rot small{display:block; font-size:18px; color:var(--cz)}
+.reveal .tl-rot.cima{bottom:24px}
+.reveal .tl-rot.baixo{top:24px}
+.reveal .tl-rot.esq{left:-6px}
+.reveal .tl-rot.dir{right:-6px; text-align:right}
+.reveal .lg-pt{display:inline-block; width:18px; height:18px; border-radius:50%; vertical-align:-2px}
+.reveal .lg-pt.mesmo{background:var(--mck)}
+.reveal .lg-pt.seguinte{background:var(--mck2)}
+
+.reveal .gb-cab{display:grid; grid-template-columns:230px 290px 1fr 300px; column-gap:20px; padding-bottom:8px; border-bottom:2px solid var(--mck); font:700 22px var(--sans); color:var(--mck)}
+.reveal .gb-grupo{--gb-x:560px; --gb-w:calc(100% - 880px); position:relative; display:grid; grid-template-columns:230px 1fr; column-gap:20px; padding:10px 0; border-bottom:1px solid var(--fio)}
+.reveal .gb-tipo{display:flex; align-items:center; font:700 26px var(--sans); color:var(--mck)}
+.reveal .gb-lin{display:grid; grid-template-columns:290px 1fr 300px; column-gap:20px; align-items:center; height:52px}
+.reveal .gb-nome{font-size:24px; color:#1F2A36}
+.reveal .gb-trilha{display:flex; align-items:center; height:34px}
+.reveal .gb-barra{height:30px; background:#8C97A3}
+.reveal .gb-barra.cinza{background:#C9CED4}
+.reveal .gb-val{margin-left:10px; font:700 23px var(--sans); color:#1F2A36}
+.reveal .gb-ref{position:absolute; top:6px; bottom:6px; border-left:2.5px dashed var(--mck2)}
+.reveal .gb-ref span{position:absolute; left:8px; bottom:2px; font:700 21px var(--sans); color:var(--mck2); white-space:nowrap}
+.reveal .gb-grupo.fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal .gb-grupo.fragment:not(.visible){transform:translateY(12px)}
+
+.reveal .vt{position:relative; height:300px; margin:14px 0 16px}
+.reveal .vt-num{position:absolute; top:0}
+.reveal .vt-num b{display:block; font:700 58px/1 var(--serif)}
+.reveal .vt-num span{display:block; margin-top:4px; font-size:22px; color:var(--cz)}
+.reveal .vt-num.val b{color:#8A9099}
+.reveal .vt-num.teste b{color:var(--mck2)}
+.reveal .vt-eixo{position:absolute; left:0; right:0; top:112px; height:56px}
+.reveal .tl-anos.baixo{position:absolute; left:0; right:0; top:172px}
+.reveal .vt-per{position:absolute; top:222px; padding-top:8px; border-top:3px solid}
+.reveal .vt-per span{white-space:nowrap; font:700 22px var(--sans)}
+.reveal .vt-per.val{border-color:#9AA3AD; color:var(--cz)}
+.reveal .vt-per.teste{border-color:var(--mck2); color:var(--mck2)}
+/* a linha do tempo nova não herda o marcador da linha do tempo antiga */
+.reveal .tl{padding:0 !important; font-size:inherit !important; line-height:inherit !important}
+.reveal .tl::before{content:none !important}
+.reveal .tl-pt.seguinte, .reveal .lg-pt.seguinte{background:#8FB2D9}
+
+/* =====================================================================
+   25. PARTE B DAS REFERÊNCIAS
+   slide 2, faixa de três números (Bain AmCham p6)
+   slide 13, chevrons de fase (Stop TB p5) e triângulo até a entrega (NYCHA p57)
+   slide 21, árvore que continua em tabela (Stop TB p21 e p38), visto de veredito (NYCHA p101)
+   slide 22, chevrons sobre régua (NYCHA p103) e grade de meses (Stop TB p25, NYCHA p97 e p104)
+   ===================================================================== */
+.reveal .tres{display:grid; grid-template-columns:repeat(3,1fr); margin-top:96px}
+.reveal .tres-col{padding:6px 34px 20px; text-align:center; border-left:1px solid #BFBFBF}
+.reveal .tres-col:first-child{border-left:none}
+.reveal .tres p{margin:0}
+.reveal .tres-rot{font:700 24px var(--sans); color:var(--cz2)}
+.reveal .tres-num{margin:10px 0 22px !important; font:700 124px/1 var(--sans); color:var(--mck2); white-space:nowrap; letter-spacing:-.01em}
+.reveal .tres-num small{margin-left:14px; font:700 46px var(--sans); color:var(--mck2); vertical-align:baseline !important; position:static !important}
+.reveal .tres-leg{font-size:29px; line-height:1.3; color:var(--mck); text-wrap:balance}
+.reveal .tres-frase{margin:110px 0 0 !important; font:400 40px/1.3 var(--sans); color:#12283A}
+.reveal .tres-frase b{font-weight:800; color:var(--mck)}
+
+/* chevron claro, com o bico da peça seguinte encaixado na anterior */
+.reveal .chev{position:relative; display:flex; align-items:center; justify-content:center; gap:12px; height:84px; padding:0 40px;
+  background:#C9DDF5; color:var(--mck); font:700 29px var(--sans);
+  clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%, 30px 50%)}
+.reveal .chev .n{color:var(--mck2)}
+
+.reveal .passos{display:grid; grid-template-columns:repeat(3,1fr); margin-top:50px}
+.reveal .passo{display:flex; flex-direction:column; align-items:center}
+.reveal .passo .chev{align-self:stretch; margin-right:-24px}
+.reveal .passo:last-child .chev{margin-right:0}
+.reveal .passo:first-child .chev{clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%)}
+.reveal .passo-txt{align-self:stretch; min-height:230px; padding:30px 30px 0; text-align:center}
+.reveal .passo + .passo .passo-txt{border-left:2px dotted #8A9099}
+.reveal .passo-txt p{margin:0}
+.reveal .passo-mod{font:700 31px/1.25 var(--sans); color:var(--mck2); text-wrap:balance}
+.reveal .passo-faz{margin-top:14px !important; font-size:29px; line-height:1.3; color:var(--cz); text-wrap:balance}
+.reveal .tri{width:250px; height:58px; margin-top:44px; background:#B3B3B3; clip-path:polygon(0 0, 100% 0, 50% 100%)}
+.reveal .passo-ent{margin:22px 0 0; padding:0 24px; text-align:center; font:700 33px/1.25 var(--sans); color:var(--mck); text-wrap:balance}
+
+.reveal .tt-cab{display:grid; grid-template-columns:280px 52px 512px 226px 1fr; margin-top:30px}
+.reveal .tt-cab span{padding-bottom:8px; border-bottom:2px solid var(--mck); font:700 24px var(--sans); color:var(--mck)}
+.reveal .tt-cab i{border-bottom:2px solid var(--mck)}
+.reveal .tt{display:flex; flex-direction:column; gap:22px; margin-top:16px}
+.reveal .tt-grupo{display:grid; grid-template-columns:280px 1fr; align-items:center}
+.reveal .tt-perg{position:relative; padding:14px 18px; background:#E9ECEF; border:1.5px solid #9AA3AD}
+.reveal .tt-perg p{margin:0; font:700 25px/1.25 var(--sans); color:var(--mck)}
+.reveal .tt-perg::after{content:""; position:absolute; top:50%; right:-28px; width:26px; border-top:2px solid #8A9099}
+.reveal .tt-folhas{position:relative; padding-left:52px}
+.reveal .tt-folhas::before{content:""; position:absolute; left:26px; top:47px; bottom:47px; border-left:2px solid #8A9099}
+.reveal .tt-lin{position:relative; display:grid; grid-template-columns:512px 226px 1fr; align-items:center; height:94px; border-bottom:1.5px dotted #9AA3AD}
+.reveal .tt-lin::before{content:""; position:absolute; left:-26px; top:50%; width:26px; border-top:2px solid #8A9099}
+.reveal .tt-lin p{margin:0}
+.reveal .tt-h{padding-right:24px; font-size:26px; line-height:1.25; color:#1F2A36}
+.reveal .tt-h b{color:var(--mck); margin-right:4px}
+.reveal .tt-v{display:flex; align-items:center; gap:10px; font:700 24px var(--sans); color:var(--mck2)}
+.reveal .tt-v .visto{width:52px; height:52px; flex:none}
+.reveal .tt-ev{font-size:25px; line-height:1.3; color:var(--cz); padding-left:4px; text-wrap:balance}
+
+.reveal .rt-rot{margin:34px 0 16px !important; padding-bottom:6px; border-bottom:2px solid var(--mck); font:700 26px var(--sans); color:var(--mck)}
+.reveal .rt-crise{display:grid; grid-template-columns:repeat(3,1fr)}
+.reveal .rt-passo .chev{height:70px; margin-right:-24px; font-size:27px}
+.reveal .rt-passo:last-child .chev{margin-right:0}
+.reveal .rt-passo:first-child .chev{clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%)}
+.reveal .rt-passo p{margin:0}
+.reveal .rt-quando{position:relative; margin:10px 22px 0 !important; padding-bottom:5px; border-bottom:1.5px solid #4D4D4D; text-align:center; font:700 24px var(--sans); color:#1F2A36}
+.reveal .rt-quando::before, .reveal .rt-quando::after{content:""; position:absolute; bottom:-1.5px; height:12px; border-left:1.5px solid #4D4D4D}
+.reveal .rt-quando::before{left:0}
+.reveal .rt-quando::after{right:0}
+.reveal .rt-acao{margin-top:12px !important; padding:0 26px; text-align:center; font-size:24px; line-height:1.3; color:var(--cz); text-wrap:balance}
+.reveal .rt-lin{display:grid; grid-template-columns:290px 1fr 300px; align-items:center; height:70px}
+.reveal .rt-lin > div{height:100%; display:flex; align-items:center}
+.reveal .rt-cab{height:36px}
+.reveal .rt-cab > div:last-child{padding-left:26px; font:700 24px var(--sans); color:var(--mck)}
+.reveal .rt-meses{position:relative}
+.reveal .rt-meses span{position:absolute; top:50%; transform:translate(-50%,-50%); font:700 24px var(--sans); color:var(--mck)}
+.reveal .rt-nome{font:700 25px var(--sans); color:var(--mck)}
+.reveal .rt-q{padding-left:26px; font-size:24px; line-height:1.25; color:var(--cz)}
+.reveal .rt-grade{position:relative; border-right:1px solid #9AA3AD;
+  background-image:linear-gradient(to right, #9AA3AD 1px, transparent 1px); background-size:calc(100% / 12) 100%}
+.reveal .rt-barra{position:absolute; left:0; right:0; top:50%; height:10px; margin-top:-5px; background:var(--mck)}
+.reveal .rt-barra.trac{background:repeating-linear-gradient(90deg, var(--mck2) 0 1.15%, transparent 1.15% 1.923%)}
+.reveal .rt-tri{position:absolute; top:50%; width:32px; height:28px; margin:-14px 0 0 -16px}
+.reveal .rt-tri::before{content:""; position:absolute; inset:0; background:#8FB2D9; clip-path:polygon(50% 0, 100% 100%, 0 100%)}
+.reveal .rt-tri span{position:absolute; right:40px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:0 6px; background:#fff; font:400 24px var(--sans); color:#1F2A36}
+.reveal .rt-cel{position:absolute; top:6px; bottom:6px; width:calc(100% / 12); background:#C9DDF5}
+
+/* entrada com a mesma curva e a subida curta do original, e o filete no item que acabou de entrar */
+.reveal :is(.tres-col, .tres-frase, .passo, .rt-passo, .rt-lin, .tt-v, .tt-ev).fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal :is(.tres-col, .tres-frase, .passo, .rt-passo, .rt-lin, .tt-v, .tt-ev).fragment:not(.visible){transform:translateY(12px)}
+.reveal .passo.fragment .tri{transform-origin:top center; transition:transform .8s var(--ease) .2s}
+.reveal .passo.fragment:not(.visible) .tri{transform:scaleY(0)}
+.reveal .rt-lin.fragment .rt-barra{transform-origin:left center; transition:transform .9s var(--ease) .15s}
+.reveal .rt-lin.fragment:not(.visible) .rt-barra{transform:scaleX(0)}
+.reveal .tt-ev.current-fragment{box-shadow:inset 4px 0 0 var(--mck2); padding-left:14px; transition:box-shadow .7s var(--ease), padding .7s var(--ease)}
+.reveal .rt-lin.current-fragment .rt-nome{box-shadow:inset 4px 0 0 var(--mck2); padding-left:12px; transition:box-shadow .7s var(--ease), padding .7s var(--ease)}
+
+.reveal .rt-lin.ult .rt-grade{border-bottom:1.5px solid #4D4D4D}
+
+/* =====================================================================
+   26. RODADA 3, de volta ao que o deck original tinha
+   rótulo do pilar acima do título, selos "A testar" e "Confirmada" no verde
+   da marca, faixa de prazos com as fases, título sem quebra forçada e
+   gráfico centralizado quando não ocupa a largura toda
+   ===================================================================== */
+.reveal .slides section[data-tracker]::before{content:attr(data-tracker) !important; position:absolute; top:14px; left:44px;
+  font:700 17px var(--sans); letter-spacing:.14em; color:var(--mck2)}
+.reveal .slides section[data-tracker] > h2{margin-top:44px !important}
+.reveal .slides section h2{text-wrap:pretty !important; width:100% !important}
+
+.reveal .selo{display:inline-block; flex:none; padding:4px 16px; border-radius:30px; background:#B7D48A; color:var(--mck);
+  font:700 19px/1.2 var(--sans); white-space:nowrap; letter-spacing:.02em}
+.reveal .d-h{justify-content:space-between; gap:14px}
+.reveal .tt-v .selo{font-size:21px; padding:5px 18px}
+
+.reveal .rt-prazos{display:flex; align-items:center; gap:14px; margin-top:30px; padding-top:18px; border-top:1px solid var(--fio)}
+.reveal .rt-prazos-rot{margin-right:8px; font:700 19px var(--sans); letter-spacing:.14em; color:var(--cz2); text-transform:uppercase}
+.reveal .fase{display:inline-block; padding:6px 20px; border-radius:30px; font:700 23px var(--sans); white-space:nowrap}
+.reveal .fase.f1{background:var(--mck); color:#fff}
+.reveal .fase.f2{background:var(--mck2); color:#fff}
+.reveal .fase.f3{background:#B7D48A; color:var(--mck)}
+.reveal .rt-prazos-nota{margin-left:auto; font:700 23px var(--sans); color:var(--cz)}
+.reveal .rt-prazos.fragment{transition:opacity .7s var(--ease), transform .7s var(--ease), visibility .7s}
+.reveal .rt-prazos.fragment:not(.visible){transform:translateY(12px)}
+
+.reveal .slides section > .graf.bloco-visual.img{margin-left:auto !important; margin-right:auto !important}
+
+/* =====================================================================
+   27. AJUSTE POR SLIDE (rodada 3)
+   a pilha vertical criada pelos divisores "#" não ganha o recuo de novo,
+   e cada slide ocupa melhor a altura, sem faixa branca sobrando embaixo
+   ===================================================================== */
+.reveal .slides > section.stack:not(#title-slide){padding:0 !important}
+
+/* slide 2, a faixa de números desce e cresce */
+.reveal .tres{margin-top:120px}
+.reveal .tres-num{font-size:132px}
+.reveal .tres-frase{margin-top:130px !important}
+
+/* slide 12, três passos maiores */
+.reveal .passos{margin-top:60px}
+.reveal .passo .chev{height:96px; font-size:31px}
+.reveal .passo-txt{min-height:250px; padding-top:36px}
+.reveal .tri{width:280px; height:64px; margin-top:40px}
+.reveal .passo-ent{font-size:35px !important; margin-top:26px !important}
+
+/* slide 14, fórmula maior e linhas mais altas */
+.reveal section .formula{font-size:30px !important; margin:10px 0 24px !important; white-space:nowrap}
+.reveal .ck.alto .ck-lin{padding:50px 0}
+
+/* slide 18, mais ar entre a linha do tempo e os testes do Airline */
+.reveal .vt{margin:24px 0 34px}
+.reveal .ck.compacto .ck-lin{padding:16px 0}
+
+/* slide 21, rotina com mais respiro */
+.reveal .rt-rot{margin:40px 0 18px !important}
+.reveal .rt-passo .chev{height:76px}
+.reveal .rt-lin{height:78px}
+.reveal .rt-cab{height:40px}
+.reveal .rt-prazos{margin-top:44px}
+
+/* apêndice, tabela da avaliação maior */
+.reveal .limpa.grande table{font-size:34px !important; margin-top:50px !important}
+.reveal .limpa.grande table td, .reveal .limpa.grande table th{padding:26px 28px 26px 0 !important}
+
+/* divisor do apêndice, na mesma foto dos divisores, sem número */
+.reveal section.divisor-ap h1{color:#fff; font-size:2.7em; margin-top:4.2em; line-height:1.05; text-shadow:0 2px 30px rgba(8,47,74,.8)}
+
+/* =====================================================================
+   28. RESPIRO NO ALTO E CAPA
+   título dos slides mais longe da borda de cima, e capa com margem larga,
+   o bloco do título descido para o terço de cima e os nomes à direita,
+   equilibrando o avião
+   ===================================================================== */
+.reveal .slides section[data-tracker]::before{top:40px !important}
+.reveal .slides section[data-tracker] > h2{margin-top:72px !important}
+
+
+/* =====================================================================
+   29. A MESMA MÃO DO DECK ORIGINAL
+   cores do original (navy 0C446B, petróleo 1F7C9C, turquesa, azul-claro,
+   verde da marca), cantos arredondados como os cards antigos, números
+   grandes em serifa como os KPIs antigos, menu lateral de volta e a capa
+   na posição original
+   ===================================================================== */
+:root{--mck:#0C446B; --mck2:#1F7C9C}
+.reveal .chev{background:#DCE7F1}
+.reveal .tri{background:#B9CADB}
+.reveal .gb-barra{background:var(--mck)}
+.reveal .gb-barra.cinza{background:var(--aco)}
+.reveal .tl-pt.seguinte, .reveal .lg-pt.seguinte{background:var(--azul)}
+.reveal .d-raiz, .reveal .d-perg, .reveal .d-h, .reveal .tt-perg{border-radius:10px}
+.reveal .d-perg, .reveal .tt-perg{background:var(--tint); border-color:#C5D3E0}
+.reveal .d-h{border-color:#C5D3E0}
+.reveal .tres-num, .reveal .tres-num small{font-family:var(--serif) !important; color:var(--mck) !important}
+.reveal .tres-rot{font-size:24px; color:var(--cinza)}
+/* φ com chapéu desenhado, porque o acento combinado quebra na fonte sem serifa */
+.reveal .chapeu{position:relative; display:inline-block}
+.reveal .chapeu::after{content:"^"; position:absolute; left:50%; top:-.5em; transform:translateX(-50%); font-size:.8em; font-weight:400}
+/* anos no meio de cada ano da linha do tempo */
+.reveal .tl-anos span{transform:translateX(-50%)}
+/* divisores com o título em duas linhas nos três e a resposta sem palavra sozinha */
+/* respiro entre o título e o conteúdo */
+.reveal .slides section[data-tracker] > h2{margin-bottom:34px !important}
+.reveal .tt-ev{text-wrap:pretty !important}
+.reveal .slides section .fonte{text-wrap:pretty}
+
+/* =====================================================================
+   30. ACERTOS DAS FOTOS (rodada 3)
+   ===================================================================== */
+/* φ com chapéu dentro do rótulo do teste não herda o bloco do rótulo */
+.reveal .ck-rot .chapeu{display:inline-block !important; font-size:inherit !important; color:inherit !important; margin:0 !important}
+/* rótulo da referência à esquerda da linha, fora das barras de φ */
+.reveal .gb-ref span{left:auto !important; right:8px}
+/* frases sem palavra sozinha na linha de baixo */
+.reveal .fecho p, .reveal .duas .texto p{text-wrap:pretty}
+/* síntese: coluna da hipótese mais larga, selo mais estreito, sem passar por baixo da logo */
+.reveal .tt-cab{grid-template-columns:280px 52px 560px 170px 1fr !important; margin-right:64px}
+.reveal .tt-lin{grid-template-columns:560px 170px 1fr !important; height:86px !important}
+.reveal .tt{gap:16px !important; margin-right:64px}
+.reveal .tt-folhas::before{top:43px !important; bottom:43px !important}
+/* rotina: faixa de prazos sem entrar na logo */
+.reveal .rt-rot{margin:30px 0 16px !important}
+.reveal .rt-prazos{padding-right:110px; margin-top:36px}
+.reveal .rt-prazos-nota{font-size:21px; line-height:1.25; text-align:right; max-width:270px}
+/* apêndice da FAC: gráficos um pouco menores para a tabela caber */
+.reveal .duas.fac img{max-height:410px !important}
+/* prazo do tipo embaixo do nome do tipo, na cor da linha tracejada */
+.reveal .gb-tipo span{display:block; margin-top:6px; font:700 21px var(--sans); color:var(--mck2)}
+.reveal .gb-tipo{display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:center !important}
+.reveal .gb-tipo span{white-space:nowrap}
+
+/* =====================================================================
+   31. TRANSIÇÕES NA GEOMETRIA DO ORIGINAL
+   sem o recuo lateral dos slides de conteúdo, para o texto começar no mesmo
+   x e o título ter a mesma largura do deck original (62% de 1600 px)
+   ===================================================================== */
+.reveal .slides section[data-num], .reveal .slides section.divisor-ap{padding:0 !important}
+/* divisor do apêndice na mesma geometria dos outros */
+.reveal section.divisor-ap h1{margin-top:330px !important; width:62%}
+
+/* =====================================================================
+   32. TÍTULO NA ALTURA DO ORIGINAL
+   com a margem 0,07 de volta, o respiro extra da seção 28 deixava o título
+   uns 40 px mais baixo que no deck original
+   ===================================================================== */
+.reveal .slides section[data-tracker]::before{top:-4px !important}
+.reveal .slides section[data-tracker] > h2{margin-top:30px !important; margin-bottom:28px !important}
+/* conteúdo começa no mesmo x do deck original (56 px na tela de 1600) */
+.reveal .slides > section:not(#title-slide), .reveal .slides > section > section{padding:0 !important}
+.reveal .slides section .fonte{left:0 !important}
+
+/* =====================================================================
+   33. AUDITORIA VISUAL (rodada final)
+   ===================================================================== */
+/* sem palavra sozinha no fim do bloco */
+.reveal .d-h p, .reveal .d-perg p, .reveal .d-raiz, .reveal .tt-h, .reveal .tt-perg p, .reveal section[data-num] p, .reveal .rt-nome{text-wrap:pretty}
+.reveal .diag{grid-template-columns:330px 1fr !important}
+/* gráficos principais ocupam a altura que sobrava */
+.reveal .slides section > .graf.bloco-visual.img img{max-height:660px !important}
+/* slide da FAC e da FACP: gráficos menores, tabela e nota com folga */
+.reveal .duas.fac img{max-height:370px !important}
+.reveal .duas.fac + .limpa table td{padding:8px 18px 8px 0 !important}
+/* testes do SARIMA com linhas mais altas */
+.reveal .ck:not(.compacto):not(.alto) .ck-lin{padding:20px 0}
+/* rotina: coluna de rótulos mais larga e a frase dos prazos legível */
+.reveal .rt-lin{grid-template-columns:330px 1fr 290px !important}
+.reveal .rt-prazos-nota{font-size:22px !important; text-align:left !important; max-width:300px !important}
+.reveal .rt-prazos-rot{font-size:20px}
+/* tabela da avaliação no apêndice, maior e centrada na altura */
+.reveal .limpa.grande table{font-size:38px !important; margin-top:130px !important}
+.reveal .limpa.grande table td, .reveal .limpa.grande table th{padding:34px 34px 34px 0 !important}
+/* rótulo do pilar alinhado com o título */
+.reveal .slides section[data-tracker]::before{left:0 !important}
