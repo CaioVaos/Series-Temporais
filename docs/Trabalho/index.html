@@ -3501,44 +3501,6 @@ display:block!important;
 <section id="uma-rotina-de-cinco-passos-organiza-a-pausa-e-a-retomada" class="slide level2" data-tracker="PRÓXIMOS PASSOS">
 <h2>Uma rotina de cinco passos organiza a pausa e a retomada</h2>
 <p class="rt-rot">
-Na crise
-</p>
-<div class="rt-crise">
-<div class="rt-passo fragment" data-fragment-index="1">
-<div class="chev">
-Suspender
-</div>
-<p class="rt-quando">
-Dia 0, alarme
-</p>
-<p class="rt-acao">
-Parar as campanhas quando o alarme dispara e a crise é confirmada
-</p>
-</div>
-<div class="rt-passo fragment" data-fragment-index="2">
-<div class="chev">
-Reajustar o modelo
-</div>
-<p class="rt-quando">
-Do dia 2 até a volta
-</p>
-<p class="rt-acao">
-Reajustar o AR(1) enquanto a crise durar
-</p>
-</div>
-<div class="rt-passo fragment" data-fragment-index="2">
-<div class="chev">
-Retomar
-</div>
-<p class="rt-quando">
-Data prevista
-</p>
-<p class="rt-acao">
-Voltar com as campanhas na data que o AR(1) marcou
-</p>
-</div>
-</div>
-<p class="rt-rot">
 Na rotina
 </p>
 <div class="rt-lin rt-cab">
@@ -3552,7 +3514,7 @@ Na rotina
 Quando
 </div>
 </div>
-<div class="rt-lin fragment" data-fragment-index="3">
+<div class="rt-lin fragment" data-fragment-index="1">
 <div class="rt-nome">
 Monitorar o interesse de busca
 </div>
@@ -3565,7 +3527,7 @@ Monitorar o interesse de busca
 Todo dia
 </div>
 </div>
-<div class="rt-lin ult fragment" data-fragment-index="4">
+<div class="rt-lin ult fragment" data-fragment-index="2">
 <div class="rt-nome">
 Reajustar o SARIMA
 </div>
@@ -3578,15 +3540,55 @@ Reajustar o SARIMA
 A cada 7 dias, com os 210 dias anteriores
 </div>
 </div>
-<div class="rt-prazos fragment" data-fragment-index="5">
+<p class="rt-rot">
+Na crise
+</p>
+<div class="rt-crise">
+<div class="rt-passo fragment" data-fragment-index="3">
+<div class="chev">
+Suspender
+</div>
+<p class="rt-quando">
+Dia 0, alarme
+</p>
+<p class="rt-acao">
+Parar as campanhas quando o alarme dispara e a crise é confirmada
+</p>
+</div>
+<div class="rt-passo fragment" data-fragment-index="4">
+<div class="chev">
+Reajustar o modelo
+</div>
+<p class="rt-quando">
+Do dia 2 até a volta
+</p>
+<p class="rt-acao">
+Reajustar o AR(1) enquanto a crise durar
+</p>
+</div>
+<div class="rt-passo fragment" data-fragment-index="5">
+<div class="chev">
+Retomar
+</div>
+<p class="rt-quando">
+Data prevista
+</p>
+<p class="rt-acao">
+Voltar com as campanhas na data que o AR(1) marcou
+</p>
+</div>
+</div>
+<div class="rt-prazos fragment" data-fragment-index="6">
 <span class="rt-prazos-rot">Prazos</span><span class="fase f1">Panes até 1 semana</span><span class="fase f2">Operação até 3 semanas</span><span class="fase f3">Segurança até 3 semanas</span><span class="rt-prazos-nota">A data exata vem da previsão diária.</span>
 </div>
 <aside class="notes">
 <p><strong>Richard</strong></p>
 <ul>
-<li>Dia 0 suspende no limite de 99%</li>
-<li>Dia 2 reajusta o AR um e volta na data</li>
-<li>Rotina interesse diário e SARIMA a cada 7 dias</li>
+<li>Rotina, interesse de busca todo dia</li>
+<li>SARIMA a cada 7 dias, 210 dias</li>
+<li>Dia 0 suspende com a crise confirmada</li>
+<li>Dia 2 em diante reajusta o AR um</li>
+<li>Retoma na data marcada</li>
 <li>Panes até 1 sem, operação e seg até 3 sem</li>
 </ul>
 <style type="text/css">
