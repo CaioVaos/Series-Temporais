@@ -334,13 +334,10 @@ execute:
 ::: notes
 **Pedro**
 
-- Um ramo por clique, depois os modelos
-- Padrão, H1 e H2
-- Duração, H3 e H4
-- Retomada, H5 e H6, SARIMA, AR um e Airline
-- Passar para o Caio
-
-*Decorado* [clique] Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.
+- Resposta antes da árvore
+- Padrão previsível, alarme nas nove crises
+- Cerca de uma semana, menos nas panes
+- Dia 2 já marca a volta
 :::
 
 
@@ -365,10 +362,15 @@ execute:
 </div>
 
 ::: notes
-**Caio**
+**Pedro**
 
-- Receber do Pedro
-- Bloco 1, a resposta é sim
+- Um ramo por clique, depois os modelos
+- Padrão, H1 e H2
+- Duração, H3 e H4
+- Retomada, H5 e H6, SARIMA, AR um e Airline
+- Passar para o Caio
+
+*Decorado* [clique] Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.
 :::
 
 
@@ -383,9 +385,8 @@ Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crise
 ::: notes
 **Caio**
 
-- Cinza diário, vermelha média de 7 dias
-- Nível 12, voo 1282 55, pane de julho 51
-- Pandemia 4 a 5
+- Receber do Pedro
+- Bloco 1, a resposta é sim
 :::
 
 
@@ -396,9 +397,9 @@ Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crise
 ::: notes
 **Caio**
 
-- Ponto é um ano, traço vermelho é a média
-- Terça 106%, sábado perto de 93%
-- Período 7, reajuste semanal, 210 dias
+- Cinza diário, vermelha média de 7 dias
+- Nível 12, voo 1282 55, pane de julho 51
+- Pandemia 4 a 5
 :::
 
 
@@ -411,10 +412,9 @@ Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crise
 ::: notes
 **Caio**
 
-- FAC e FACP nos 210 dias pré-crise
-- Picos semanais 7 a 28 e lag 1 em 0,72
-- Definição do SARIMA(1,0,1)(2,0,0)₇
-- Tabela de estimativas significativas
+- Ponto é um ano, traço vermelho é a média
+- Terça 106%, sábado perto de 93%
+- Período 7, reajuste semanal, 210 dias
 :::
 
 
@@ -439,10 +439,10 @@ Nota: log do interesse de busca diário de 09/06/2023 a 04/01/2024.
 ::: notes
 **Caio**
 
-- FAC vista, direto aos testes
-- ADF e KPSS com d e D em zero
-- Ljung-Box com p de 0,26
-- Cobertura de 95% calibrada
+- FAC e FACP nos 210 dias pré-crise
+- Picos semanais 7 a 28 e lag 1 em 0,72
+- Definição do SARIMA(1,0,1)(2,0,0)₇
+- Tabela de estimativas significativas
 :::
 
 
@@ -465,10 +465,10 @@ Nota: as cinco primeiras linhas usam o log do interesse de busca nos 210 dias an
 ::: notes
 **Caio**
 
-- Reajuste semanal, todo dia fora da amostra
-- Faixa de 99%, ponto vermelho passou dela
-- Tracejado divide treino, validação e teste
-- Cinza, pandemia sem previsão
+- FAC vista, direto aos testes
+- ADF e KPSS com d e D em zero
+- Ljung-Box com p de 0,26
+- Cobertura de 95% calibrada
 :::
 
 
@@ -483,12 +483,10 @@ Nota: toda semana o SARIMA é reajustado com os 210 dias anteriores e prevê os 
 ::: notes
 **Caio**
 
-- 3 faixas por tipo, 9 pontos
-- Dia 0 com 95%, alarme com 99%
-- 4 escuros no dia, 5 claros no seguinte
-- Passar para o Richard
-
-*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
+- Reajuste semanal, todo dia fora da amostra
+- Faixa de 99%, ponto vermelho passou dela
+- Tracejado divide treino, validação e teste
+- Cinza, pandemia sem previsão
 :::
 
 
@@ -519,9 +517,14 @@ Nota: a detecção é o primeiro dia com o interesse de busca acima do limite de
 :::
 
 ::: notes
-**Richard**
+**Caio**
 
-- Bloco 2, cerca de uma semana
+- 3 faixas por tipo, 9 pontos
+- Dia 0 com 95%, alarme com 99%
+- 4 escuros no dia, 5 claros no seguinte
+- Passar para o Richard
+
+*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
 :::
 
 
@@ -536,9 +539,7 @@ Cerca de uma semana, e menos nas panes de sistema.
 ::: notes
 **Richard**
 
-- SARIMA até a véspera, 45 dias
-- Excesso em log, AR um mede a queda
-- 7 dias dentro de 95%, refeita todo dia
+- Bloco 2, cerca de uma semana
 :::
 
 
@@ -553,13 +554,9 @@ Cerca de uma semana, e menos nas panes de sistema.
 ::: notes
 **Richard**
 
-- Um tipo por clique
-- Panes 1, 2 e 6, até 1 semana
-- Operação 19, segurança 17, até 3 semanas
-- 2059 e 1282, mesmo phi, 3 contra 17
-- Passar para o Caio
-
-*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
+- SARIMA até a véspera, 45 dias
+- Excesso em log, AR um mede a queda
+- 7 dias dentro de 95%, refeita todo dia
 :::
 
 
@@ -589,10 +586,15 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 :::
 
 ::: notes
-**Caio**
+**Richard**
 
-- Bloco 3, volta marcada no dia 2
-- Cruzar com pico de julho e agosto
+- Um tipo por clique
+- Panes 1, 2 e 6, até 1 semana
+- Operação 19, segurança 17, até 3 semanas
+- 2059 e 1282, mesmo phi, 3 contra 17
+- Passar para o Caio
+
+*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
 :::
 
 
@@ -607,10 +609,8 @@ Sim. No dia 2 já dá para marcar a volta e ver se cai no pico de julho e agosto
 ::: notes
 **Caio**
 
-- Escura observada, vermelha previsão 08/01
-- Tracejado azul é o limite de 95% do SARIMA
-- Prevista 22/01, observada 23/01
-- Dia 0 09/01, dia 1 19/01, dia 2 22/01
+- Bloco 3, volta marcada no dia 2
+- Cruzar com pico de julho e agosto
 :::
 
 
@@ -625,9 +625,10 @@ Nota: previsão combinada do SARIMA(1,0,1)(2,0,0)₇ com o AR(1) do excesso, fei
 ::: notes
 **Caio**
 
-- Eixos e linhas, 288 meses e média móvel de 3 meses
-- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
-- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
+- Escura observada, vermelha previsão 08/01
+- Tracejado azul é o limite de 95% do SARIMA
+- Prevista 22/01, observada 23/01
+- Dia 0 09/01, dia 1 19/01, dia 2 22/01
 :::
 
 
@@ -642,10 +643,9 @@ Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/20
 ::: notes
 **Caio**
 
-- Airline, Box e Jenkins, 2002 a 2025
-- Sem previsão de mar/2020 a mai/2021
-- Jul e ago 16% acima, jan interesse acima
-- Jan/2024 13,3% abaixo de jan/2023
+- Eixos e linhas, 288 meses e média móvel de 3 meses
+- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
+- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
 :::
 
 
@@ -656,16 +656,16 @@ Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/20
 <div class="fecho"><p>Julho e agosto têm uns 16% mais passageiros, e o interesse de busca sobe em janeiro.</p></div>
 
 ::: fonte
-Nota: previsões um mês à frente, com o modelo reestimado a cada mês e sem previsão de mar/2020 a mai/2021. Sazonalidade da decomposição do log até fev/2020.
+Nota: modelo Airline, SARIMA(0,1,1)(0,1,1)₁₂ no log dos passageiros, com previsões um mês à frente, reestimado a cada mês e sem previsão de mar/2020 a mai/2021. Sazonalidade da decomposição do log até fev/2020.
 :::
 
 ::: notes
 **Caio**
 
-- Treino 2002 a 2012 diferenciado
-- Diferença simples e sazonal
-- FAC dos resíduos dentro das bandas
-- Equação com theta chapéu significativos
+- Airline, Box e Jenkins, 2002 a 2025
+- Sem previsão de mar/2020 a mai/2021
+- Jul e ago 16% acima, jan interesse acima
+- Jan/2024 13,3% abaixo de jan/2023
 :::
 
 
@@ -677,7 +677,7 @@ Nota: previsões um mês à frente, com o modelo reestimado a cada mês e sem pr
 </div>
 
 ::: formula
-$(1-B)(1-B^{12})\,X_t=(1+\theta B)(1+\Theta B^{12})\,\varepsilon_t$, com $\hat{\theta}=-0{,}267$ e $\hat{\Theta}=-0{,}357$, os dois significativos a 5%
+Airline, SARIMA(0,1,1)(0,1,1)₁₂, $(1-B)(1-B^{12})\,X_t=(1+\theta B)(1+\Theta B^{12})\,\varepsilon_t$, com $\hat{\theta}=-0{,}267$ e $\hat{\Theta}=-0{,}357$, os dois significativos a 5%
 :::
 
 ::: fonte
@@ -687,12 +687,10 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 ::: notes
 **Caio**
 
-- Separação temporal validação e teste
-- Erro 5,6 dias na validação e 1,4 no teste
-- Recálculo diário durante a crise
-- Três testes do Airline e R quadrado 0,936
-
-*Decorado* Pedro, com você na síntese.
+- Treino 2002 a 2012 diferenciado
+- Diferença simples e sazonal
+- FAC dos resíduos dentro das bandas
+- Equação com theta chapéu significativos
 :::
 
 
@@ -726,15 +724,14 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 
 ::: notes
-**Pedro**
+**Caio**
 
-- Uma hipótese por clique
-- 90,6 a 94,8%, nove crises, 7,1 dias
-- Panes até 6, outras até 19
-- 1 dia e 1,4, jul e ago, 0,936
-- Passar para o Richard
+- Separação temporal validação e teste
+- Erro 5,6 dias na validação e 1,4 no teste
+- Recálculo diário durante a crise
+- Três testes do Airline e R quadrado 0,936
 
-*Decorado* Para fechar, o Richard mostra como isso vira rotina.
+*Decorado* Pedro, com você na síntese.
 :::
 
 
@@ -757,12 +754,15 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 </div>
 
 ::: notes
-**Richard**
+**Pedro**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Uma hipótese por clique
+- 90,6 a 94,8%, nove crises, 7,1 dias
+- Panes até 6, outras até 19
+- 1 dia e 1,4, jul e ago, 0,936
+- Passar para o Richard
+
+*Decorado* Para fechar, o Richard mostra como isso vira rotina.
 :::
 
 
@@ -783,10 +783,10 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 ::: notes
 **Richard**
 
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
-
-*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
 :::
 
 
@@ -815,6 +815,12 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 ::::
 
+::: notes
+**Richard**
+
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
+:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
