@@ -577,7 +577,7 @@ Cerca de uma semana, e menos nas panes de sistema.
 
 - SARIMA até a véspera, 45 dias
 - Excesso em log, AR um mede a queda
-- 7 dias dentro de 95%, refeita todo dia
+- 7 dias dentro de 95%, modelo reajustado na crise
 :::
 
 
@@ -821,9 +821,29 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 **Richard**
 
 - Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
+- Dia 2 reajusta o AR um e volta na data
 - Rotina interesse diário e SARIMA a cada 7 dias
 - Panes até 1 sem, operação e seg até 3 sem
+:::
+
+
+# Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
+
+
+## O interesse de busca mensal sobe em janeiro, julho e agosto {data-tracker="APÊNDICE"}
+
+<div class="graf medio bloco-visual img"><img src="img/graf3/07_decomposicao.png" alt="Decomposição do log da busca mensal de 2012 a 2019 em tendência, sazonalidade e ruído"></div>
+
+::: fonte
+Nota: decomposição clássica do log do interesse de busca mensal, de 2012 a 2019.
+:::
+
+## Os passageiros têm calendário previsível {data-tracker="APÊNDICE"}
+
+<div class="graf bloco-visual img"><img src="img/graf3/10_decomp_passageiros.png" alt="Decomposição do log do número mensal de passageiros em tendência, sazonalidade e ruído"></div>
+
+::: fonte
+Nota: decomposição do log dos passageiros mensais, até fev/2020.
 :::
 
 
@@ -859,26 +879,6 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 - Agradecer e abrir para perguntas
 
 *Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
-:::
-
-
-# Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
-
-
-## O interesse de busca mensal sobe em janeiro, julho e agosto {data-tracker="APÊNDICE"}
-
-<div class="graf medio bloco-visual img"><img src="img/graf3/07_decomposicao.png" alt="Decomposição do log da busca mensal de 2012 a 2019 em tendência, sazonalidade e ruído"></div>
-
-::: fonte
-Nota: decomposição clássica do log do interesse de busca mensal, de 2012 a 2019.
-:::
-
-## Os passageiros têm calendário previsível {data-tracker="APÊNDICE"}
-
-<div class="graf bloco-visual img"><img src="img/graf3/10_decomp_passageiros.png" alt="Decomposição do log do número mensal de passageiros em tendência, sazonalidade e ruído"></div>
-
-::: fonte
-Nota: decomposição do log dos passageiros mensais, até fev/2020.
 :::
 
 
