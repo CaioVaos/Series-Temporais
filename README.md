@@ -1,1 +1,1 @@
-https://caiovaos.github.io/Series-Temporais/
+https://richardamarante.github.io/Series-Temporais/

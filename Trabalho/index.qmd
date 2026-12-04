@@ -613,6 +613,24 @@ Nota: previsão combinada do SARIMA(1,0,1)(2,0,0)₇ com o AR(1) do excesso, fei
 :::
 
 
+## Os passageiros dão o calendário do negócio {data-tracker="PILAR 3 · DECISÃO · H6"}
+
+<div class="graf bloco-visual img"><img src="img/graf3/04_passageiros.png" alt="Número de passageiros por mês, em milhões, de 2002 a 2025, com a média móvel de 3 meses"></div>
+
+::: fonte
+Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/2002 a dez/2025, com média móvel de 3 meses no gráfico.
+:::
+
+::: notes
+**Caio**
+
+- Airline, Box e Jenkins, 2002 a 2025
+- Sem previsão de mar/2020 a mai/2021
+- Jul e ago 16% acima, jan interesse acima
+- Jan/2024 13,3% abaixo de jan/2023
+:::
+
+
 ## A série de passageiros mostra pico em julho e agosto {data-tracker="PILAR 3 · DECISÃO · H6"}
 
 <div class="graf bloco-visual img" style="--h:580px"><img style="max-height:580px !important" src="img/graf3/38_airline.png" alt="Número de passageiros e previsões mensais um passo à frente do modelo Airline, com intervalo de 95%, de 2002 a 2025"></div>
@@ -626,10 +644,10 @@ Nota: previsões um mês à frente, com o modelo reestimado a cada mês e sem pr
 ::: notes
 **Caio**
 
-- Airline, Box e Jenkins, 2002 a 2025
-- Sem previsão de mar/2020 a mai/2021
-- Jul e ago 16% acima, jan interesse acima
-- Jan/2024 13,3% abaixo de jan/2023
+- Treino 2002 a 2012 diferenciado
+- Diferença simples e sazonal
+- FAC dos resíduos dentro das bandas
+- Equação com theta chapéu significativos
 :::
 
 
@@ -651,10 +669,12 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 ::: notes
 **Caio**
 
-- Treino 2002 a 2012 diferenciado
-- Diferença simples e sazonal
-- FAC dos resíduos dentro das bandas
-- Equação com theta chapéu significativos
+- Separação temporal validação e teste
+- Erro 5,6 dias na validação e 1,4 no teste
+- Recálculo diário durante a crise
+- Três testes do Airline e R quadrado 0,936
+
+*Decorado* Pedro, com você na síntese.
 :::
 
 
@@ -688,14 +708,15 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 
 ::: notes
-**Caio**
+**Pedro**
 
-- Separação temporal validação e teste
-- Erro 5,6 dias na validação e 1,4 no teste
-- Recálculo diário durante a crise
-- Três testes do Airline e R quadrado 0,936
+- Uma hipótese por clique
+- 90,6 a 94,8%, nove crises, 7,1 dias
+- Panes até 6, outras até 19
+- 1 dia e 1,4, jul e ago, 0,936
+- Passar para o Richard
 
-*Decorado* Pedro, com você na síntese.
+*Decorado* Para fechar, o Richard mostra como isso vira rotina.
 :::
 
 
@@ -718,15 +739,12 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 </div>
 
 ::: notes
-**Pedro**
+**Richard**
 
-- Uma hipótese por clique
-- 90,6 a 94,8%, nove crises, 7,1 dias
-- Panes até 6, outras até 19
-- 1 dia e 1,4, jul e ago, 0,936
-- Passar para o Richard
-
-*Decorado* Para fechar, o Richard mostra como isso vira rotina.
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
 :::
 
 
@@ -747,10 +765,10 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 ::: notes
 **Richard**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
+
+*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
 :::
 
 
@@ -779,14 +797,6 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 ::::
 
-::: notes
-**Richard**
-
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
-
-*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
-:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
