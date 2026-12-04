@@ -564,23 +564,6 @@ Cerca de uma semana, e menos nas panes de sistema.
 :::
 
 
-## Três passos juntam o SARIMA e o AR(1) para prever a volta {data-tracker="PILAR 2 · DURAÇÃO · H3"}
-
-<div class="passos">
-<div class="passo fragment"><div class="chev"><span class="n">1</span>Nível esperado</div><div class="passo-txt"><p class="passo-mod">SARIMA ajustado até a véspera</p><p class="passo-faz">projeta o interesse de busca sem a crise</p></div><div class="tri"></div><p class="passo-ent">Interesse de busca esperado por 45 dias</p></div>
-<div class="passo fragment"><div class="chev"><span class="n">2</span>Excesso de busca</div><div class="passo-txt"><p class="passo-mod">AR(1)</p><p class="passo-faz">modela o excesso no log do interesse de busca</p></div><div class="tri"></div><p class="passo-ent">Velocidade da queda do excesso</p></div>
-<div class="passo fragment"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">modelo reajustado enquanto a crise durar</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
-</div>
-
-::: notes
-**Richard**
-
-- SARIMA até a véspera, 45 dias
-- Excesso em log, AR um mede a queda
-- 7 dias dentro de 95%, modelo reajustado na crise
-:::
-
-
 ## A pausa vai até uma semana nas panes e até três nas demais {data-tracker="PILAR 2 · DURAÇÃO · H4"}
 
 <div class="gb-cab"><div></div><div></div><div>Dias até a volta</div><div><span class="chapeu">φ</span> do AR(1)</div></div>
@@ -613,6 +596,24 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 - Panes 1, 2 e 6, até 1 semana
 - Operação 19, segurança 17, até 3 semanas
 - 2059 e 1282, mesmo phi, 3 contra 17
+- Ponte para os três passos
+:::
+
+
+## Três passos juntam o SARIMA e o AR(1) para prever a volta {data-tracker="PILAR 2 · DURAÇÃO · H3"}
+
+<div class="passos">
+<div class="passo fragment"><div class="chev"><span class="n">1</span>Nível esperado</div><div class="passo-txt"><p class="passo-mod">SARIMA ajustado até a véspera</p><p class="passo-faz">projeta o interesse de busca sem a crise</p></div><div class="tri"></div><p class="passo-ent">Interesse de busca esperado por 45 dias</p></div>
+<div class="passo fragment"><div class="chev"><span class="n">2</span>Excesso de busca</div><div class="passo-txt"><p class="passo-mod">AR(1)</p><p class="passo-faz">modela o excesso no log do interesse de busca</p></div><div class="tri"></div><p class="passo-ent">Velocidade da queda do excesso</p></div>
+<div class="passo fragment"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">modelo reajustado enquanto a crise durar</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
+</div>
+
+::: notes
+**Richard**
+
+- SARIMA até a véspera, 45 dias
+- Excesso em log, AR um mede a queda
+- 7 dias dentro de 95%, modelo reajustado na crise
 - Passar para o Caio
 
 *Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
