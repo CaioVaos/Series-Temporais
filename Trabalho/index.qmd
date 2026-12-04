@@ -324,7 +324,7 @@ execute:
 
 ## Suspenda as campanhas no alarme e retome na data do AR(1) {data-tracker="RESPOSTA"}
 
-<div class="resp-topo">Suspender as campanhas no alarme e retomar na data que o AR(1) prevê, refazendo a conta todo dia</div>
+<div class="resp-topo">O AR(1) é reajustado enquanto a crise durar, e a data da volta se atualiza com ele</div>
 <div class="resp">
 <div class="resp-lin fragment"><span class="resp-n">1</span><p class="resp-q">A crise rompe o padrão do interesse de busca?</p><p class="resp-a">Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crises.</p></div>
 <div class="resp-lin fragment"><span class="resp-n">2</span><p class="resp-q">Quanto tempo dura o efeito da crise?</p><p class="resp-a">Cerca de uma semana, e menos nas panes de sistema.</p></div>
@@ -487,10 +487,9 @@ Nota: FAC dos resíduos do SARIMA(1,0,1)(2,0,0)₇ ajustado no log do interesse 
 ::: notes
 **Caio**
 
-- Reajuste semanal, todo dia fora da amostra
-- Faixa de 99%, ponto vermelho passou dela
-- Tracejado divide treino, validação e teste
-- Cinza, pandemia sem previsão
+- FAC dos resíduos SARIMA(1,0,1)(2,0,0)₇ no log do interesse de busca
+- Ciclo semanal some e Ljung-Box (14 lags) dá p de 0,26
+- Resíduos como ruído branco validam o modelo para o monitor
 :::
 
 
@@ -505,12 +504,10 @@ Nota: toda semana o SARIMA é reajustado com os 210 dias anteriores e prevê os 
 ::: notes
 **Caio**
 
-- 3 faixas por tipo, 9 pontos
-- Dia 0 com 95%, alarme com 99%
-- 4 escuros no dia, 5 claros no seguinte
-- Passar para o Richard
-
-*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
+- Reajuste semanal, todo dia fora da amostra
+- Faixa de 99%, ponto vermelho passou dela
+- Tracejado divide treino, validação e teste
+- Cinza, pandemia sem previsão
 :::
 
 
@@ -541,9 +538,14 @@ Nota: o dia 0 é o primeiro dia com o interesse de busca acima do limite de 95%,
 :::
 
 ::: notes
-**Richard**
+**Caio**
 
-- Bloco 2, cerca de uma semana
+- 3 faixas por tipo, 9 pontos
+- Dia 0 com 95%, alarme com 99%
+- 4 escuros no dia, 5 claros no seguinte
+- Passar para o Richard
+
+*Decorado* E aí vem a segunda pergunta, quanto tempo esse efeito dura. Richard, com você.
 :::
 
 
@@ -558,9 +560,7 @@ Cerca de uma semana, e menos nas panes de sistema.
 ::: notes
 **Richard**
 
-- SARIMA até a véspera, 45 dias
-- Excesso em log, AR um mede a queda
-- 7 dias dentro de 95%, refeita todo dia
+- Bloco 2, cerca de uma semana
 :::
 
 
@@ -569,19 +569,15 @@ Cerca de uma semana, e menos nas panes de sistema.
 <div class="passos">
 <div class="passo fragment"><div class="chev"><span class="n">1</span>Nível esperado</div><div class="passo-txt"><p class="passo-mod">SARIMA ajustado até a véspera</p><p class="passo-faz">projeta o interesse de busca sem a crise</p></div><div class="tri"></div><p class="passo-ent">Interesse de busca esperado por 45 dias</p></div>
 <div class="passo fragment"><div class="chev"><span class="n">2</span>Excesso de busca</div><div class="passo-txt"><p class="passo-mod">AR(1)</p><p class="passo-faz">modela o excesso no log do interesse de busca</p></div><div class="tri"></div><p class="passo-ent">Velocidade da queda do excesso</p></div>
-<div class="passo fragment"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">conta refeita todo dia, com o dado novo</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
+<div class="passo fragment"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">modelo reajustado enquanto a crise durar</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
 </div>
 
 ::: notes
 **Richard**
 
-- Um tipo por clique
-- Panes 1, 2 e 6, até 1 semana
-- Operação 19, segurança 17, até 3 semanas
-- 2059 e 1282, mesmo phi, 3 contra 17
-- Passar para o Caio
-
-*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
+- SARIMA até a véspera, 45 dias
+- Excesso em log, AR um mede a queda
+- 7 dias dentro de 95%, refeita todo dia
 :::
 
 
@@ -611,10 +607,15 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 :::
 
 ::: notes
-**Caio**
+**Richard**
 
-- Bloco 3, volta marcada no dia 2
-- Cruzar com pico de julho e agosto
+- Um tipo por clique
+- Panes 1, 2 e 6, até 1 semana
+- Operação 19, segurança 17, até 3 semanas
+- 2059 e 1282, mesmo phi, 3 contra 17
+- Passar para o Caio
+
+*Decorado* E aí fica a pergunta de se dá para decidir essa data logo nos primeiros dias. Caio, com você.
 :::
 
 
@@ -629,10 +630,8 @@ Sim. No dia 2 já dá para marcar a volta e ver se cai no pico de julho e agosto
 ::: notes
 **Caio**
 
-- Escura observada, vermelha previsão 08/01
-- Tracejado azul é o limite de 95% do SARIMA
-- Prevista 22/01, observada 23/01
-- Dia 0 09/01, dia 1 19/01, dia 2 22/01
+- Bloco 3, volta marcada no dia 2
+- Cruzar com pico de julho e agosto
 :::
 
 
@@ -647,9 +646,10 @@ Nota: previsão combinada do SARIMA(1,0,1)(2,0,0)₇ com o AR(1) do excesso, fei
 ::: notes
 **Caio**
 
-- Eixos e linhas, 288 meses e média móvel de 3 meses
-- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
-- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
+- Escura observada, vermelha previsão 08/01
+- Tracejado azul é o limite de 95% do SARIMA
+- Prevista 22/01, observada 23/01
+- Dia 0 09/01, dia 1 19/01, dia 2 22/01
 :::
 
 
@@ -664,10 +664,9 @@ Nota: BTS T-100, códigos AS (Alaska) e VX (Virgin America), 288 meses de jan/20
 ::: notes
 **Caio**
 
-- Airline, Box e Jenkins, 2002 a 2025
-- Sem previsão de mar/2020 a mai/2021
-- Jul e ago 16% acima, jan interesse acima
-- Jan/2024 13,3% abaixo de jan/2023
+- Eixos e linhas, 288 meses e média móvel de 3 meses
+- 2002 a 2019 de 1 a 3,4 milhões com ciclo anual
+- Abril de 2020 em 0,1 milhão e recorde de 3,63 milhões em 2024
 :::
 
 
@@ -684,10 +683,10 @@ Nota: modelo Airline, SARIMA(0,1,1)(0,1,1)₁₂ no log dos passageiros, com pre
 ::: notes
 **Caio**
 
-- Treino 2002 a 2012 diferenciado
-- Diferença simples e sazonal
-- FAC dos resíduos dentro das bandas
-- Equação com theta chapéu significativos
+- Airline, Box e Jenkins, 2002 a 2025
+- Sem previsão de mar/2020 a mai/2021
+- Jul e ago 16% acima, jan interesse acima
+- Jan/2024 13,3% abaixo de jan/2023
 :::
 
 
@@ -709,12 +708,10 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 ::: notes
 **Caio**
 
-- Separação temporal validação e teste
-- Erro 5,6 dias na validação e 1,4 no teste
-- Recálculo diário durante a crise
-- Três testes do Airline e R quadrado 0,936
-
-*Decorado* Pedro, com você na síntese.
+- Treino 2002 a 2012 diferenciado
+- Diferença simples e sazonal
+- FAC dos resíduos dentro das bandas
+- Equação com theta chapéu significativos
 :::
 
 
@@ -748,15 +745,14 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 :::
 
 ::: notes
-**Pedro**
+**Caio**
 
-- Uma hipótese por clique
-- 90,6 a 94,8%, nove crises, 7,1 dias
-- Panes até 6, outras até 19
-- 1 dia e 1,4, jul e ago, 0,936
-- Passar para o Richard
+- Separação temporal validação e teste
+- Erro 5,6 dias na validação e 1,4 no teste
+- Recálculo diário durante a crise
+- Três testes do Airline e R quadrado 0,936
 
-*Decorado* Para fechar, o Richard mostra como isso vira rotina.
+*Decorado* Pedro, com você na síntese.
 :::
 
 
@@ -779,10 +775,15 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 </div>
 
 ::: notes
-**Richard**
+**Pedro**
 
-- Receber do Pedro
-- Segunda-feira de manhã, a rotina
+- Uma hipótese por clique
+- 90,6 a 94,8%, nove crises, 7,1 dias
+- Panes até 6, outras até 19
+- 1 dia e 1,4, jul e ago, 0,936
+- Passar para o Richard
+
+*Decorado* Para fechar, o Richard mostra como isso vira rotina.
 :::
 
 
@@ -797,10 +798,8 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Dia 0 suspende no limite de 99%
-- Dia 2 refaz AR um e volta na data
-- Rotina interesse diário e SARIMA a cada 7 dias
-- Panes até 1 sem, operação e seg até 3 sem
+- Receber do Pedro
+- Segunda-feira de manhã, a rotina
 :::
 
 
@@ -809,7 +808,7 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 <p class="rt-rot">Na crise</p>
 <div class="rt-crise">
 <div class="rt-passo fragment" data-fragment-index="1"><div class="chev">Suspender</div><p class="rt-quando">Dia 0, alarme</p><p class="rt-acao">Parar as campanhas quando o alarme dispara e a crise é confirmada</p></div>
-<div class="rt-passo fragment" data-fragment-index="2"><div class="chev">Refazer a previsão</div><p class="rt-quando">Do dia 2 em diante, todo dia</p><p class="rt-acao">Refazer a previsão do AR(1) com o dado novo</p></div>
+<div class="rt-passo fragment" data-fragment-index="2"><div class="chev">Reajustar o modelo</div><p class="rt-quando">Do dia 2 até a volta</p><p class="rt-acao">Reajustar o AR(1) enquanto a crise durar</p></div>
 <div class="rt-passo fragment" data-fragment-index="2"><div class="chev">Retomar</div><p class="rt-quando">Data prevista</p><p class="rt-acao">Voltar com as campanhas na data que o AR(1) marcou</p></div>
 </div>
 <p class="rt-rot">Na rotina</p>
@@ -821,10 +820,10 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 ::: notes
 **Richard**
 
-- Suspender no alarme, retomar na data do AR um
-- Agradecer e abrir para perguntas
-
-*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
+- Dia 0 suspende no limite de 99%
+- Dia 2 refaz AR um e volta na data
+- Rotina interesse diário e SARIMA a cada 7 dias
+- Panes até 1 sem, operação e seg até 3 sem
 :::
 
 
@@ -853,6 +852,14 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 :::
 ::::
 
+::: notes
+**Richard**
+
+- Suspender no alarme, retomar na data do AR um
+- Agradecer e abrir para perguntas
+
+*Decorado* Obrigado pela atenção, e agora a gente abre para as perguntas.
+:::
 
 
 # Apêndice {.divisor-ap background-image="img/transicao.png" background-size="cover" background-position="center" data-state="hide-footer"}
