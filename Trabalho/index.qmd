@@ -305,9 +305,9 @@ execute:
 
 <div class="duas">
 <div class="texto">
-<p class="fragment">A Alaska Airlines é a quinta maior companhia aérea dos EUA em receita, com quase 1.500 voos por dia.</p>
-<p class="fragment">Em 5 de janeiro de 2024 uma porta se soltou no voo 1282, a frota de 737 MAX 9 parou e o interesse de busca mensal chegou a 100.</p>
-<p class="perg fragment">Quando suspender e quando retomar as campanhas depois de uma crise?</p>
+<p>A Alaska Airlines é a quinta maior companhia aérea dos EUA em receita, com quase 1.500 voos por dia.</p>
+<p>Em 5 de janeiro de 2024 uma porta se soltou no voo 1282, a frota de 737 MAX 9 parou e o interesse de busca mensal chegou a 100.</p>
+<p class="perg">Quando suspender e quando retomar as campanhas depois de uma crise?</p>
 </div>
 <div class="graf bloco-visual img"><img src="img/graf3/03_busca_mensal.png" alt="Interesse de busca mensal por Alaska Airlines de 2012 a junho de 2026"></div>
 </div>
@@ -326,9 +326,9 @@ execute:
 
 <div class="resp-topo">O AR(1) é reajustado enquanto a crise durar, e a data da volta se atualiza com ele</div>
 <div class="resp">
-<div class="resp-lin fragment"><span class="resp-n">1</span><p class="resp-q">A crise rompe o padrão do interesse de busca?</p><p class="resp-a">Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crises.</p></div>
-<div class="resp-lin fragment"><span class="resp-n">2</span><p class="resp-q">Quanto tempo dura o efeito da crise?</p><p class="resp-a">Cerca de uma semana, e menos nas panes de sistema.</p></div>
-<div class="resp-lin fragment"><span class="resp-n">3</span><p class="resp-q">Dá para decidir nos primeiros dias?</p><p class="resp-a">Sim. No dia 2 já dá para marcar a volta.</p></div>
+<div class="resp-lin"><span class="resp-n">1</span><p class="resp-q">A crise rompe o padrão do interesse de busca?</p><p class="resp-a">Sim. O interesse de busca tem padrão previsível e o alarme pegou as nove crises.</p></div>
+<div class="resp-lin"><span class="resp-n">2</span><p class="resp-q">Quanto tempo dura o efeito da crise?</p><p class="resp-a">Cerca de uma semana, e menos nas panes de sistema.</p></div>
+<div class="resp-lin"><span class="resp-n">3</span><p class="resp-q">Dá para decidir nos primeiros dias?</p><p class="resp-a">Sim. No dia 2 já dá para marcar a volta.</p></div>
 </div>
 
 ::: notes
@@ -346,16 +346,16 @@ execute:
 <div class="diag">
 <div class="d-raiz">Quando suspender e quando retomar as campanhas depois de uma crise?</div>
 <div class="d-ramos">
-<div class="d-ramo fragment" data-fragment-index="1">
-<div class="d-perg"><p>A crise rompe o padrão do interesse de busca?</p><p class="d-mod fragment" data-fragment-index="4">SARIMA no interesse de busca diário</p></div>
+<div class="d-ramo">
+<div class="d-perg"><p>A crise rompe o padrão do interesse de busca?</p><p class="d-mod">SARIMA no interesse de busca diário</p></div>
 <div class="d-hips"><div class="d-h"><p><b>H1</b> O interesse de busca tem um padrão habitual previsível</p><span class="selo">A testar</span></div><div class="d-h"><p><b>H2</b> A crise tira o interesse de busca desse padrão</p><span class="selo">A testar</span></div></div>
 </div>
-<div class="d-ramo fragment" data-fragment-index="2">
-<div class="d-perg"><p>Quanto tempo dura o efeito?</p><p class="d-mod fragment" data-fragment-index="4">AR(1) no excesso de interesse de busca</p></div>
+<div class="d-ramo">
+<div class="d-perg"><p>Quanto tempo dura o efeito?</p><p class="d-mod">AR(1) no excesso de interesse de busca</p></div>
 <div class="d-hips"><div class="d-h"><p><b>H3</b> O efeito da crise passa</p><span class="selo">A testar</span></div><div class="d-h"><p><b>H4</b> A duração depende do tipo de crise</p><span class="selo">A testar</span></div></div>
 </div>
-<div class="d-ramo fragment" data-fragment-index="3">
-<div class="d-perg"><p>Dá para planejar a retomada nos primeiros dias?</p><p class="d-mod fragment" data-fragment-index="4">SARIMA com AR(1) e Airline nos passageiros</p></div>
+<div class="d-ramo">
+<div class="d-perg"><p>Dá para planejar a retomada nos primeiros dias?</p><p class="d-mod">SARIMA com AR(1) e Airline nos passageiros</p></div>
 <div class="d-hips"><div class="d-h"><p><b>H5</b> A data da volta pode ser prevista em poucos dias</p><span class="selo">A testar</span></div><div class="d-h"><p><b>H6</b> O número de passageiros é sazonal</p><span class="selo">A testar</span></div></div>
 </div>
 </div>
@@ -364,13 +364,13 @@ execute:
 ::: notes
 **Pedro**
 
-- Um ramo por clique, depois os modelos
+- Três ramos, depois os modelos
 - Padrão, H1 e H2
 - Duração, H3 e H4
 - Retomada, H5 e H6, SARIMA, AR um e Airline
 - Passar para o Caio
 
-*Decorado* [clique] Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.
+*Decorado* Cada ramo tem o seu modelo, o SARIMA no interesse de busca diário, o AR um no excesso de interesse de busca e, no último, a previsão combinada e o Airline nos passageiros. Caio, com você.
 :::
 
 
@@ -568,17 +568,17 @@ Cerca de uma semana, e menos nas panes de sistema.
 
 <div class="gb-cab"><div></div><div></div><div>Dias até a volta</div><div><span class="chapeu">φ</span> do AR(1)</div></div>
 <div class="gb">
-<div class="gb-grupo fragment" data-fragment-index="1"><div class="gb-tipo">Pane de sistema<span>até 1 semana</span></div><div class="gb-linhas">
+<div class="gb-grupo"><div class="gb-tipo">Pane de sistema<span>até 1 semana</span></div><div class="gb-linhas">
 <div class="gb-lin"><div class="gb-nome">Pane de outubro</div><div class="gb-trilha"><div class="gb-barra" style="width:25.0%"></div><span class="gb-val">6</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:31%"></div><span class="gb-val">0,31</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Pane de julho</div><div class="gb-trilha"><div class="gb-barra" style="width:8.3%"></div><span class="gb-val">2</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:29%"></div><span class="gb-val">0,29</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Sistema de peso</div><div class="gb-trilha"><div class="gb-barra" style="width:4.2%"></div><span class="gb-val">1</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:34%"></div><span class="gb-val">0,34</span></div></div>
 </div><div class="gb-ref" style="left:calc(var(--gb-x) + var(--gb-w) * 0.2917)"></div></div>
-<div class="gb-grupo fragment" data-fragment-index="2"><div class="gb-tipo">Operação<span>até 3 semanas</span></div><div class="gb-linhas">
+<div class="gb-grupo"><div class="gb-tipo">Operação<span>até 3 semanas</span></div><div class="gb-linhas">
 <div class="gb-lin"><div class="gb-nome">Neve em Seattle</div><div class="gb-trilha"><div class="gb-barra" style="width:79.2%"></div><span class="gb-val">19</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:64%"></div><span class="gb-val">0,64</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Falta de pilotos</div><div class="gb-trilha"><div class="gb-barra" style="width:29.2%"></div><span class="gb-val">7</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:78%"></div><span class="gb-val">0,78</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Tempestade de inverno</div><div class="gb-trilha"><div class="gb-barra" style="width:25.0%"></div><span class="gb-val">6</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:55%"></div><span class="gb-val">0,55</span></div></div>
 </div><div class="gb-ref" style="left:calc(var(--gb-x) + var(--gb-w) * 0.8750)"></div></div>
-<div class="gb-grupo fragment" data-fragment-index="3"><div class="gb-tipo">Segurança<span>até 3 semanas</span></div><div class="gb-linhas">
+<div class="gb-grupo"><div class="gb-tipo">Segurança<span>até 3 semanas</span></div><div class="gb-linhas">
 <div class="gb-lin"><div class="gb-nome">Voo 1282</div><div class="gb-trilha"><div class="gb-barra" style="width:70.8%"></div><span class="gb-val">17</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:84%"></div><span class="gb-val">0,84</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Avião roubado</div><div class="gb-trilha"><div class="gb-barra" style="width:12.5%"></div><span class="gb-val">3</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:42%"></div><span class="gb-val">0,42</span></div></div>
 <div class="gb-lin"><div class="gb-nome">Voo 2059</div><div class="gb-trilha"><div class="gb-barra" style="width:12.5%"></div><span class="gb-val">3</span></div><div class="gb-trilha phi"><div class="gb-barra cinza" style="width:84%"></div><span class="gb-val">0,84</span></div></div>
@@ -592,7 +592,7 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 ::: notes
 **Richard**
 
-- Um tipo por clique
+- Três tipos de crise
 - Panes 1, 2 e 6, até 1 semana
 - Operação 19, segurança 17, até 3 semanas
 - 2059 e 1282, mesmo phi, 3 contra 17
@@ -603,9 +603,9 @@ Nota: $\hat{\phi}$ estimado no dia 2, dois dias depois da detecção, e os dias 
 ## Três passos juntam o SARIMA e o AR(1) para prever a volta {data-tracker="PILAR 2 · DURAÇÃO · H3"}
 
 <div class="passos">
-<div class="passo fragment"><div class="chev"><span class="n">1</span>Nível esperado</div><div class="passo-txt"><p class="passo-mod">SARIMA ajustado até a véspera</p><p class="passo-faz">projeta o interesse de busca sem a crise</p></div><div class="tri"></div><p class="passo-ent">Interesse de busca esperado por 45 dias</p></div>
-<div class="passo fragment"><div class="chev"><span class="n">2</span>Excesso de busca</div><div class="passo-txt"><p class="passo-mod">AR(1)</p><p class="passo-faz">modela o excesso no log do interesse de busca</p></div><div class="tri"></div><p class="passo-ent">Velocidade da queda do excesso</p></div>
-<div class="passo fragment"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">modelo reajustado enquanto a crise durar</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
+<div class="passo"><div class="chev"><span class="n">1</span>Nível esperado</div><div class="passo-txt"><p class="passo-mod">SARIMA ajustado até a véspera</p><p class="passo-faz">projeta o interesse de busca sem a crise</p></div><div class="tri"></div><p class="passo-ent">Interesse de busca esperado por 45 dias</p></div>
+<div class="passo"><div class="chev"><span class="n">2</span>Excesso de busca</div><div class="passo-txt"><p class="passo-mod">AR(1)</p><p class="passo-faz">modela o excesso no log do interesse de busca</p></div><div class="tri"></div><p class="passo-ent">Velocidade da queda do excesso</p></div>
+<div class="passo"><div class="chev"><span class="n">3</span>Data da volta</div><div class="passo-txt"><p class="passo-mod">7 dias seguidos dentro do limite de 95%</p><p class="passo-faz">modelo reajustado enquanto a crise durar</p></div><div class="tri"></div><p class="passo-ent">Data para retomar as campanhas</p></div>
 </div>
 
 ::: notes
@@ -720,7 +720,7 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 
 ## No teste, a data da volta errou 1,4 dia e o Airline teve R² 0,936 {data-tracker="PILAR 3 · DECISÃO · H5 E H6"}
 
-<div class="vt fragment" data-fragment-index="1">
+<div class="vt">
 <div class="vt-num val" style="left:7.56%"><b>5,6 dias</b><span>erro médio da data na validação</span></div>
 <div class="vt-num teste" style="left:78.64%"><b>1,4 dia</b><span>no teste</span></div>
 <div class="tl-eixo vt-eixo"><i style="left:0.00%"></i><i style="left:12.49%"></i><i style="left:24.98%"></i><i style="left:37.51%"></i><i style="left:50.00%"></i><i style="left:62.49%"></i><i style="left:74.98%"></i><i style="left:87.51%"></i><i style="left:100.00%"></i>
@@ -737,7 +737,7 @@ Nota: log dos passageiros no treino de jan/2002 a out/2012.
 <div class="vt-per val" style="left:7.56%; width:67.56%"><span>Validação, 6 crises e 33 decisões</span></div>
 <div class="vt-per teste" style="left:78.64%; width:18.96%"><span>Teste, 3 crises e 9 decisões</span></div>
 </div>
-<div class="fragment" data-fragment-index="2"><div class="ck compacto">
+<div><div class="ck compacto">
 <div class="ck-lin"><div class="ck-rot"><b>Airline, diferenças</b><span>estacionaridade</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p>KPSS de <b>2,17</b> para <b>0,054</b> depois de uma diferença simples e uma sazonal</p></div></div>
 <div class="ck-lin"><div class="ck-rot"><b>Airline, resíduos</b><span>autocorrelação</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p>Ljung-Box com <b>p = 0,69</b> em 24 lags, compatível com ruído branco</p></div></div>
 <div class="ck-lin"><div class="ck-rot"><b>Airline, teste</b><span>previsão um mês à frente</span></div><div class="ck-bola"><svg class="hb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#0C446B"/></svg></div><div class="ck-txt"><p><b>R² de 0,936</b> e erro de 51 mil passageiros, de jun/2016 a fev/2020</p></div></div>
@@ -764,23 +764,23 @@ Nota: cada decisão usa só os dados até o próprio dia e entra na conta se vei
 <div class="tt-cab"><span>Pergunta</span><i></i><span>Hipótese</span><span>Veredito</span><span>Evidência</span></div>
 <div class="tt">
 <div class="tt-grupo"><div class="tt-perg"><p>A crise rompe o padrão do interesse de busca?</p></div><div class="tt-folhas">
-<div class="tt-lin"><p class="tt-h"><b>H1</b> O interesse de busca tem um padrão habitual previsível</p><p class="tt-v fragment" data-fragment-index="1"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="1">intervalo de 95% cobre de 90,6% a 94,8% dos dias</p></div>
-<div class="tt-lin"><p class="tt-h"><b>H2</b> A crise tira o interesse de busca desse padrão</p><p class="tt-v fragment" data-fragment-index="2"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="2">alarme nas nove crises, no dia ou no seguinte</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H1</b> O interesse de busca tem um padrão habitual previsível</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">intervalo de 95% cobre de 90,6% a 94,8% dos dias</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H2</b> A crise tira o interesse de busca desse padrão</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">alarme nas nove crises, no dia ou no seguinte</p></div>
 </div></div>
 <div class="tt-grupo"><div class="tt-perg"><p>Quanto tempo dura o efeito?</p></div><div class="tt-folhas">
-<div class="tt-lin"><p class="tt-h"><b>H3</b> O efeito da crise passa</p><p class="tt-v fragment" data-fragment-index="3"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="3">coeficiente abaixo de 1, volta em 7,1 dias em média</p></div>
-<div class="tt-lin"><p class="tt-h"><b>H4</b> A duração depende do tipo de crise</p><p class="tt-v fragment" data-fragment-index="4"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="4">panes voltam em até 6 dias, as outras em até 19</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H3</b> O efeito da crise passa</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">coeficiente abaixo de 1, volta em 7,1 dias em média</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H4</b> A duração depende do tipo de crise</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">panes voltam em até 6 dias, as outras em até 19</p></div>
 </div></div>
 <div class="tt-grupo"><div class="tt-perg"><p>Dá para planejar a retomada nos primeiros dias?</p></div><div class="tt-folhas">
-<div class="tt-lin"><p class="tt-h"><b>H5</b> A data da volta pode ser prevista em poucos dias</p><p class="tt-v fragment" data-fragment-index="5"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="5">erro de 1 dia no voo 1282 e de 1,4 dia no teste</p></div>
-<div class="tt-lin"><p class="tt-h"><b>H6</b> O número de passageiros é sazonal</p><p class="tt-v fragment" data-fragment-index="6"><span class="selo">Confirmada</span></p><p class="tt-ev fragment" data-fragment-index="6">pico em julho e agosto, R² de 0,936 no teste</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H5</b> A data da volta pode ser prevista em poucos dias</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">erro de 1 dia no voo 1282 e de 1,4 dia no teste</p></div>
+<div class="tt-lin"><p class="tt-h"><b>H6</b> O número de passageiros é sazonal</p><p class="tt-v"><span class="selo">Confirmada</span></p><p class="tt-ev">pico em julho e agosto, R² de 0,936 no teste</p></div>
 </div></div>
 </div>
 
 ::: notes
 **Pedro**
 
-- Uma hipótese por clique
+- Seis hipóteses, uma a uma
 - 90,6 a 94,8%, nove crises, 7,1 dias
 - Panes até 6, outras até 19
 - 1 dia e 1,4, jul e ago, 0,936
@@ -810,15 +810,15 @@ Próximos passos, a rotina para suspender e retomar as campanhas.
 
 <p class="rt-rot">Na rotina</p>
 <div class="rt-lin rt-cab"><div></div><div class="rt-meses"><span style="left:4.17%">jan</span><span style="left:12.50%">fev</span><span style="left:20.83%">mar</span><span style="left:29.17%">abr</span><span style="left:37.50%">mai</span><span style="left:45.83%">jun</span><span style="left:54.17%">jul</span><span style="left:62.50%">ago</span><span style="left:70.83%">set</span><span style="left:79.17%">out</span><span style="left:87.50%">nov</span><span style="left:95.83%">dez</span></div><div>Quando</div></div>
-<div class="rt-lin fragment" data-fragment-index="1"><div class="rt-nome">Monitorar o interesse de busca</div><div class="rt-grade"><div class="rt-barra"></div></div><div class="rt-q">Todo dia</div></div>
-<div class="rt-lin ult fragment" data-fragment-index="2"><div class="rt-nome">Reajustar o SARIMA</div><div class="rt-grade"><div class="rt-barra trac"></div></div><div class="rt-q">A cada 7 dias, com os 210 dias anteriores</div></div>
+<div class="rt-lin"><div class="rt-nome">Monitorar o interesse de busca</div><div class="rt-grade"><div class="rt-barra"></div></div><div class="rt-q">Todo dia</div></div>
+<div class="rt-lin ult"><div class="rt-nome">Reajustar o SARIMA</div><div class="rt-grade"><div class="rt-barra trac"></div></div><div class="rt-q">A cada 7 dias, com os 210 dias anteriores</div></div>
 <p class="rt-rot">Na crise</p>
 <div class="rt-crise">
-<div class="rt-passo fragment" data-fragment-index="3"><div class="chev">Suspender</div><p class="rt-quando">Dia 0, alarme</p><p class="rt-acao">Parar as campanhas quando o alarme dispara e a crise é confirmada</p></div>
-<div class="rt-passo fragment" data-fragment-index="4"><div class="chev">Reajustar o modelo</div><p class="rt-quando">Do dia 2 até a volta</p><p class="rt-acao">Reajustar o AR(1) enquanto a crise durar</p></div>
-<div class="rt-passo fragment" data-fragment-index="5"><div class="chev">Retomar</div><p class="rt-quando">Data prevista</p><p class="rt-acao">Voltar com as campanhas na data que o AR(1) marcou</p></div>
+<div class="rt-passo"><div class="chev">Suspender</div><p class="rt-quando">Dia 0, alarme</p><p class="rt-acao">Parar as campanhas quando o alarme dispara e a crise é confirmada</p></div>
+<div class="rt-passo"><div class="chev">Reajustar o modelo</div><p class="rt-quando">Do dia 2 até a volta</p><p class="rt-acao">Reajustar o AR(1) enquanto a crise durar</p></div>
+<div class="rt-passo"><div class="chev">Retomar</div><p class="rt-quando">Data prevista</p><p class="rt-acao">Voltar com as campanhas na data que o AR(1) marcou</p></div>
 </div>
-<div class="rt-prazos fragment" data-fragment-index="6"><span class="rt-prazos-rot">Prazos</span><span class="fase f1">Panes até 1 semana</span><span class="fase f2">Operação até 3 semanas</span><span class="fase f3">Segurança até 3 semanas</span><span class="rt-prazos-nota">A data exata vem da previsão diária.</span></div>
+<div class="rt-prazos"><span class="rt-prazos-rot">Prazos</span><span class="fase f1">Panes até 1 semana</span><span class="fase f2">Operação até 3 semanas</span><span class="fase f3">Segurança até 3 semanas</span><span class="rt-prazos-nota">A data exata vem da previsão diária.</span></div>
 
 ::: notes
 **Richard**
